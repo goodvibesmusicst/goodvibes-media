@@ -22,7 +22,7 @@ EXTRA = f"""
 .wave{{display:flex;align-items:center;justify-content:space-between;height:70px;flex:1}}
 .wave span{{width:7px;border-radius:4px;background:#fff}}
 .time{{font-weight:700;font-size:24px;letter-spacing:.06em;opacity:.85}}
-.year{{display:inline-block;background:{RED};padding:4px 22px 0;margin-top:16px;font-weight:900;font-size:150px;line-height:1.02;letter-spacing:-.02em}}
+.year{{display:inline-block;text-transform:uppercase;background:{RED};padding:4px 22px 0;margin-top:16px;font-weight:900;font-size:150px;line-height:1.02;letter-spacing:-.02em}}
 """
 
 import random
@@ -57,3 +57,23 @@ make("portada-reel-2027-A", "BRZ06799GVM.jpg", "62% center", "Desde la nave",
      "Demos sin estrenar", "Lo que se está cocinando en el estudio", "Esto va a\nsonar en", "2027")
 make("portada-reel-2027-B", "BRZ06812GVM.jpg", "38% center", "Desde la nave",
      "Escúchalo primero", "Demos que todavía no salen", "Adelanto\nexclusivo", "2027")
+
+
+def make_fade(name, img, label, kicker, title, hl, tag=None, img_top=110, hl_size=96):
+    inner = f'<div style="position:absolute;left:0;right:0;top:{img_top}px;height:1333px;background:url({photo(img)}) center/cover;'
+    inner += ('-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 9%,#000 20%,#000 50%,rgba(0,0,0,.45) 62%,transparent 74%)"></div>')
+    inner += header(label)
+    inner += f'<div class="body" style="bottom:{SAFE+120}px">'
+    if tag:
+        inner += f'<div class="live"><b></b>{esc(tag)}</div>'
+    inner += f'<div class="kicker" style="font-weight:700;letter-spacing:.04em">{esc(kicker)}</div><div class="t" style="font-size:92px">{esc(title)}</div>'
+    inner += f'<div class="year" style="font-size:{hl_size}px;padding:8px 20px 2px">{esc(hl)}</div>'
+    inner += "</div>" + footer(False)
+    return shoot(page(inner, W, H, EXTRA + "html,body,.slide{background:#000!important}"), f"{OUT}/{name}.jpg", W, H)
+
+
+if os.path.exists(os.path.join(PHOTOS, "evox-mandrof-graded.jpg")):
+    P = "evox-mandrof-graded.jpg"
+    make_fade("portada-reel-2027-C", P, "Desde la nave", "Evox × Mandrof", "No deberías\nescuchar esto", "todavía", tag="Archivo clasificado")
+    make_fade("portada-reel-2027-D", P, "Desde la nave", "Evox × Mandrof", "Perdón,\n2026", "llegamos antes", tag="Señal del futuro")
+    make_fade("portada-reel-2027-E", P, "Desde la nave", "Evox × Mandrof", "¿A qué huele", "2027?", tag="Tu perfume", hl_size=130)
