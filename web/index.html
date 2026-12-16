@@ -59,6 +59,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%}
 .hero h1 span{color:var(--red)}
 .hero .sub{margin:22px 0 30px;font-size:clamp(17px,1.6vw,20px)}
+.cupos{display:inline-flex;align-items:center;gap:10px;margin:-10px 0 22px;padding:8px 14px;border-radius:999px;background:rgba(236,25,70,.14);border:1px solid rgba(236,25,70,.5);font-weight:600;font-size:14px}
+.cupos i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.3}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .reel{position:relative;justify-self:center;width:min(340px,100%)}
 .reel .frame{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)}
@@ -101,6 +104,31 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 @media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
 
+/* consola */
+.desk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--deep)}
+.mixer{padding:22px;background:linear-gradient(180deg,#1d1628,#120d19);border-right:1px solid var(--line)}
+.mixer .top{display:flex;justify-content:space-between;align-items:center;font:600 13px Inter,sans-serif;color:var(--mute);margin-bottom:18px}
+.mixer .top i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee66b;margin-right:6px;box-shadow:0 0 8px #2ee66b;font-style:normal}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 6px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font:800 12px Montserrat,sans-serif}
+.ch[aria-selected=true]{border-color:var(--red);background:rgba(236,25,70,.1)}
+.meter{display:flex;gap:3px;height:16px;align-items:flex-end}
+.meter b{width:4px;border-radius:1px;background:#3a3148;height:30%}
+.ch[aria-selected=true] .meter b{background:var(--red);animation:lv .9s ease-in-out infinite alternate}
+.ch[aria-selected=true] .meter b:nth-child(2){animation-delay:.2s}.ch[aria-selected=true] .meter b:nth-child(3){animation-delay:.4s}
+@keyframes lv{from{height:25%}to{height:100%}}
+.track{position:relative;width:10px;height:300px;border-radius:5px;background:#0b0810;box-shadow:inset 0 0 0 1px #3a3148}
+.knob{position:absolute;left:50%;bottom:8%;width:38px;height:22px;transform:translate(-50%,50%);border-radius:5px;background:linear-gradient(#5b5370,#2c2438);box-shadow:0 4px 10px rgba(0,0,0,.6);transition:bottom .45s cubic-bezier(.3,1.4,.5,1)}
+.knob::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;background:#fff;opacity:.8}
+.ch[aria-selected=true] .knob{bottom:82%;background:linear-gradient(#ff4d72,var(--red))}
+.ch .db{font:600 11px Inter,sans-serif;color:var(--mute)}
+.info{display:grid;grid-template-rows:minmax(0,220px) auto}
+.info img{width:100%;height:100%;object-fit:cover}
+.info .b{padding:24px}
+.info p{color:var(--mute)}
+.info ul{margin:0 0 20px;padding-left:18px;color:var(--mute)}
+.info li::marker{color:var(--red)}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.mixer{border-right:0;border-bottom:1px solid var(--line)}.track{height:120px}}
 /* proceso */
 .proc{background:var(--night)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
@@ -214,6 +242,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
       <img src="img/logo-blanco.png" alt="Good Vibes Music" style="height:clamp(90px,12vw,140px);width:auto;margin-bottom:28px">
       <h1>Si tienes la canción, nosotros ponemos <span>la vibra.</span></h1>
       <p class="sub">Estudio de grabación, producción y sello en Ecuador. Grabamos, mezclamos y lanzamos tu música, de la nota de voz al estreno.</p>
+      <p class="cupos"><i></i>Agenda de enero abierta · cupos limitados</p>
       <div class="ctas">
         <a class="btn" href="#propuesta">Arma tu propuesta</a>
         <a class="btn ghost" href="#demo">Manda tu demo</a>
@@ -254,7 +283,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
       <div><h2>Lo que hacemos por tu música</h2><p class="sub">Elige lo que necesitas o llévate el paquete completo. Te armamos una propuesta a tu medida en minutos.</p></div>
       <a class="btn ghost" href="#propuesta">Cotiza tu tema</a>
     </div>
-    <div class="svc" id="svc"></div>
+    <div class="desk rv">
+      <div class="mixer">
+        <div class="top"><span><i></i>Consola GV</span><span>Mueve un canal para ver cada servicio</span></div>
+        <div class="chs" id="chs" role="tablist" aria-label="Servicios"></div>
+      </div>
+      <div class="info" id="info" role="tabpanel" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -400,7 +435,16 @@ const servicios = [
   {id:'mezcla', img:'consola', t:'Mezcla y master', d:'Tu tema con el volumen, la claridad y el golpe que piden Spotify, radio y redes.', l:['Mezcla profesional','Master para plataformas','Revisiones incluidas']},
   {id:'lanzamiento', img:'equipo', t:'Lanzamiento completo', d:'De la idea al estreno: te acompañamos con todo lo que necesita tu canción para salir.', l:['Portada y visuales','Distribución digital','Plan de estreno en redes']}
 ];
-$('#svc').innerHTML = servicios.map(s => `<article class="card rv"><img src="img/${s.img}.jpg" alt="" loading="lazy"><div class="b"><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#propuesta" data-pick="${s.id}">Lo quiero</a></div></article>`).join('');
+const chs = $('#chs'), info = $('#info');
+chs.innerHTML = servicios.map((x,i) => `<button type="button" class="ch" role="tab" id="ch-${x.id}" data-i="${i}" aria-selected="false"><span class="meter"><b></b><b></b><b></b></span><span class="track"><span class="knob"></span></span><span>${x.t.split(' ')[0]}</span><span class="db">CH ${i+1}</span></button>`).join('');
+const pickSvc = i => {
+  const x = servicios[i];
+  chs.querySelectorAll('.ch').forEach((b,j) => b.setAttribute('aria-selected', i === j));
+  info.innerHTML = `<img src="img/${x.img}.jpg" alt=""><div class="b"><h3>${x.t}</h3><p>${x.d}</p><ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul><a class="btn" href="#propuesta" data-pick="${x.id}">Lo quiero</a></div>`;
+};
+chs.addEventListener('click', e => { const b = e.target.closest('.ch'); if (b) pickSvc(+b.dataset.i); });
+chs.addEventListener('keydown', e => { const n = servicios.length, c = [...chs.children].findIndex(b => b.getAttribute('aria-selected') === 'true'); let k = e.key === 'ArrowRight' ? (c+1)%n : e.key === 'ArrowLeft' ? (c-1+n)%n : -1; if (k > -1) { pickSvc(k); chs.children[k].focus(); } });
+pickSvc(0);
 
 // proceso
 const pasos = [
@@ -436,11 +480,12 @@ $('#o-serv').innerHTML = O.serv.map(o => opt('serv','checkbox',o[0])).join('');
 $('#o-cant').innerHTML = O.cant.map(o => opt('cant','radio',o[0],o[1])).join('');
 $('#o-cuando').innerHTML = O.cuando.map(o => opt('cuando','radio',o[0],o[1])).join('');
 
-document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
   const lab = O.serv.find(o => o[1] === b.dataset.pick)?.[0];
   const box = lab && document.getElementById('serv-' + lab);
   if (box) box.checked = true;
-}));
+});
 
 let step = 1;
 const W = $('#wiz'), err = $('#err');
