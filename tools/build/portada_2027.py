@@ -75,5 +75,5 @@ def make_fade(name, img, label, kicker, title, hl, tag=None, img_top=110, hl_siz
 if os.path.exists(os.path.join(PHOTOS, "evox-mandrof-graded.jpg")):
     P = "evox-mandrof-graded.jpg"
     make_fade("portada-reel-2027-C", P, "Desde la nave", "Evox × Mandrof", "No deberías\nescuchar esto", "todavía", tag="Archivo clasificado")
-    make_fade("portada-reel-2027-D", P, "Desde la nave", "Evox × Mandrof", "Perdón,\n2026", "llegamos antes", tag="Señal del futuro")
+    make_fade("portada-reel-2027-D", P, "Desde la nave", "Evox × Mandrof", "Perdón,\n2026", "llegamos antes", tag="Señal del futuro", hl_size=80)
     make_fade("portada-reel-2027-E", P, "Desde la nave", "Evox × Mandrof", "¿A qué huele", "2027?", tag="Tu perfume", hl_size=130)
