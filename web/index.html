@@ -179,6 +179,7 @@
     <form class="book rv" id="book" novalidate>
       <fieldset><legend>1. Servicio</legend><div class="chips" id="b-serv"></div></fieldset>
       <fieldset id="b-paqF" hidden><legend>¿Cuántas horas?</legend><div class="chips" id="b-paq"></div></fieldset>
+      <fieldset id="b-modoF" hidden><legend>¿Cómo quieres pagar?</legend><div class="chips" id="b-modo"><button type="button" class="chip" aria-pressed="true" data-v="1">Pago completo</button><button type="button" class="chip" aria-pressed="false" data-v="2">2 pagos del 50%</button></div></fieldset>
       <fieldset id="b-dayF"><legend>2. Día</legend><div class="days" id="b-days"></div></fieldset>
       <fieldset id="b-slotF"><legend>3. Hora</legend><div class="slots" id="b-slots"></div></fieldset>
       <fieldset id="b-datF"><legend>4. Tus datos</legend>
@@ -189,17 +190,18 @@
       </fieldset>
       <div class="book-sum" id="bSum" aria-live="polite">Elige servicio, día y hora.</div>
       <div class="book-price" id="bPrice" hidden>
-        <div><span>Total</span><b id="bTot"></b></div>
-        <div class="ant"><span>Anticipo 50%</span><b id="bAnt"></b></div>
+        <div><span>Precio</span><b id="bTot"></b></div>
+        <div class="ant"><span id="bAntL">Pago completo</span><b id="bAnt"></b></div>
         <div><span id="bRestL">Saldo</span><b id="bRest"></b></div>
+        <p class="fee" id="bFee"></p>
       </div>
       <p class="err" id="bErr" role="alert"></p>
       <div class="ctas">
         <button type="submit" class="btn" id="bGo">Solicitar por WhatsApp <b>→</b></button>
-        <a class="btn" id="bPay" href="#" target="_blank" rel="noopener" hidden>Pagar anticipo <b>→</b></a>
+        <a class="btn" id="bPay" href="#" target="_blank" rel="noopener" hidden>Pagar en línea <b>→</b></a>
         <a class="btn ghost" id="bCal" href="#" target="_blank" rel="noopener" hidden>Reservar en Google Calendar <b>→</b></a>
       </div>
-      <p class="fine" id="bNote">Al tocar el botón copiamos tu solicitud y se abre WhatsApp: solo pégala y envíala. Tu fecha queda separada cuando confirmamos el anticipo.</p>
+      <p class="fine" id="bNote">Al tocar el botón copiamos tu solicitud y se abre WhatsApp: solo pégala y envíala. Tu fecha queda separada cuando confirmamos tu pago.</p>
     </form>
   </div>
 </section>

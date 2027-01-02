@@ -18,22 +18,35 @@ const GUIAS = {
 };
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
-// Precios por servicio (en dólares). El anticipo para separar la fecha es ANTICIPO del total.
+// Precios por servicio (en dólares, lo que recibe el estudio).
+// El pago en línea suma la comisión de Payphone: 5% + IVA 15% sobre ese 5% = 5.75%.
+const COMISION = 0.0575;
+// Links de cobro de Payphone (reutilizables), uno por monto NETO. El link debe cobrar el monto "con comisión":
+// 25 -> 26.53 · 30 -> 31.84 · 50 -> 53.06 · 60 -> 63.67 · 75 -> 79.58 · 100 -> 106.11 · 150 -> 159.16
+// Si un link está vacío, ese botón de pago no aparece.
+const PAGO_LINKS = {
+  25: 'https://ppls.me/bgWon8In8OAeKUpNalWXRQ',
+  30: 'https://ppls.me/mP0qpgWzEG03ilcms239Q',
+  50: 'https://ppls.me/gbGKoHnOo0b3BBbvRRA0QA',
+  60: 'https://ppls.me/whbZPvlqt08gp0KhII5zJQ',
+  75: 'https://ppls.me/fpnTEzaXf0PPfHgLkhH1w',
+  100: 'https://ppls.me/H60B6XwJ2SDD2fNdQqd5Zg',
+  150: 'https://ppls.me/LfSLNrW7suNxhaHcOYBA'
+};
 // cal: página de reservas de Google Calendar para ese paquete (si está vacío se usa BOOKING_URL).
-// pago: link de cobro de Payphone para ese paquete (monto = anticipo). Si está vacío, no sale el botón de pago.
-const ANTICIPO = 0.5;
+// partes: false = solo pago completo; si no, el cliente elige completo o 2 pagos del 50%.
 // sesion: true pide día y hora; false (mezcla, máster, beats) solo pide tus datos.
 // Sin paquetes = precio a cotizar por WhatsApp.
 const SERVICIOS_AGENDA = [
   {t: 'Grabación de voz', sesion: true, paq: [
-    {id: '1h', txt: '1 hora', horas: 1, precio: 25, pago: '', cal: 'https://calendar.app.google/dTTePvRbswJYeqtH9'},
-    {id: '3h', txt: '3 horas', horas: 3, precio: 60, pago: '', cal: 'https://calendar.app.google/rGTb7EToRRSTbw378'}]},
+    {id: '1h', txt: '1 hora', horas: 1, precio: 25, partes: false, cal: 'https://calendar.app.google/dTTePvRbswJYeqtH9'},
+    {id: '3h', txt: '3 horas', horas: 3, precio: 60, cal: 'https://calendar.app.google/rGTb7EToRRSTbw378'}]},
   {t: 'Mezcla y máster', sesion: false, paq: [
-    {id: 'mez', txt: 'Solo mezcla', precio: 100, pago: ''},
-    {id: 'mas', txt: 'Solo máster', precio: 100, pago: ''},
-    {id: 'mm', txt: 'Mezcla + máster', precio: 150, pago: ''}]},
+    {id: 'mez', txt: 'Solo mezcla', precio: 100},
+    {id: 'mas', txt: 'Solo máster', precio: 100},
+    {id: 'mm', txt: 'Mezcla + máster', precio: 150}]},
   {t: 'Beat inédito', sesion: false, paq: [
-    {id: 'beat', txt: '100% digital', precio: 150, pago: ''}]},
+    {id: 'beat', txt: '100% digital', precio: 150}]},
   {t: 'Instrumentos en vivo', sesion: false},
   {t: 'Sesión completa', sesion: true},
   {t: 'Contenido o video', sesion: true}
@@ -91,7 +104,7 @@ const sendWA = text => {
 };
 
 // ===== Agenda =====
-const B = {serv: '', day: null, hora: '', paq: null};
+const B = {serv: '', day: null, hora: '', paq: null, modo: '1'};
 const bServ = SERVICIOS_AGENDA.map(x => x.t);
 $('#b-serv').innerHTML = bServ.map(x => `<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join('');
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -131,26 +144,45 @@ const renderPaq = () => {
   $('#b-paq').innerHTML = ps.map(x => `<button type="button" class="chip paq" aria-pressed="${x.id === B.paq}" data-v="${x.id}"><b>${esc(x.txt)}</b> <span>${usd(x.precio)}</span></button>`).join('');
   slotsFit();
 };
-const precioTxt = () => { const p = paq(); return p ? `${p.txt} · Total ${usd(p.precio)} · Anticipo ${usd(p.precio * ANTICIPO)}` : ''; };
-const bMsg = () => `Hola Good Vibes, quiero agendar una sesión.\n\nServicio: ${B.serv}${paq() ? `\nPaquete: ${precioTxt()}` : ''}${esSesion() ? `\nDía: ${dayTxt()}\nHora: ${B.hora}` : ''}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
+const conCom = n => Math.ceil(Math.round(n / (1 - COMISION) * 1e6) / 1e4) / 100;
+const dosPartes = () => { const p = paq(); return !!p && p.partes !== false && B.modo === '2'; };
+const renderModo = () => {
+  const p = paq(), ok = !!p && p.partes !== false;
+  $('#b-modoF').hidden = !ok;
+  if (!ok) B.modo = '1';
+  $('#b-modo').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === B.modo));
+};
+const precioTxt = () => {
+  const p = paq(); if (!p) return '';
+  if (!dosPartes()) return `${p.txt} · ${usd(p.precio)} · Pago completo (en línea ${usd(conCom(p.precio))} con comisión de tarjeta)`;
+  const h = p.precio / 2;
+  return `${p.txt} · ${usd(p.precio)} · 2 pagos de ${usd(h)} (en línea ${usd(conCom(h))} c/u con comisión de tarjeta)`;
+};
+const bMsg = () => `Hola Good Vibes, ${esSesion() ? 'quiero agendar una sesión' : 'quiero pedir un trabajo'}.\n\nServicio: ${B.serv}${paq() ? `\nPaquete: ${precioTxt()}` : ''}${esSesion() ? `\nDía: ${dayTxt()}\nHora: ${B.hora}` : ''}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
 const bUpd = () => {
   const p = paq();
   $('#bSum').textContent = !esSesion() ? `${B.serv}${p ? ' · ' + p.txt : ''}` : B.serv && B.day != null && B.hora ? `${B.serv} · ${dayTxt()} · ${B.hora}` : 'Elige servicio, día y hora.';
   $('#bPrice').hidden = !p;
+  let link = '';
   if (p) {
+    const dos = dosPartes(), ahora = dos ? p.precio / 2 : p.precio, cobro = conCom(ahora);
     $('#bTot').textContent = usd(p.precio);
-    $('#bAnt').textContent = usd(p.precio * ANTICIPO);
-    $('#bRest').textContent = usd(p.precio - p.precio * ANTICIPO);
-    $('#bRestL').textContent = esSesion() ? 'Pagas en el estudio' : 'Pagas al entregar';
+    $('#bAntL').textContent = dos ? 'Primer pago (50%)' : 'Pago completo';
+    $('#bAnt').textContent = usd(ahora);
+    $('#bRestL').textContent = dos ? (esSesion() ? 'Segundo pago, en la sesión' : 'Segundo pago, al entregar') : 'Saldo';
+    $('#bRest').textContent = usd(p.precio - ahora); $('#bRest').parentElement.hidden = !dos;
+    $('#bFee').innerHTML = `Pago en línea con tarjeta: <b>${usd(ahora)}</b> + comisión de Payphone 5.75% (<b>${usd(cobro - ahora)}</b>) = <b>${usd(cobro)}</b>${dos ? ' por cada pago' : ''}.`;
+    link = PAGO_LINKS[ahora] || '';
+    $('#bPay').innerHTML = `Pagar ${usd(cobro)} en línea <b>→</b>`;
   } else if (B.serv && !paqs()) { $('#bSum').textContent += ' · Precio a medida: te cotizamos por WhatsApp'; }
-  const pay = p && p.pago;
-  $('#bPay').hidden = !pay; if (pay) $('#bPay').href = p.pago;
+  $('#bPay').hidden = !link; if (link) $('#bPay').href = link;
   const cal = (p && p.cal) || (esSesion() ? BOOKING_URL : '');
   $('#bCal').hidden = !cal; if (cal) $('#bCal').href = cal;
   $('#bErr').textContent = '';
 };
-$('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); renderPaq(); bUpd(); } });
-$('#b-paq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.paq = b.dataset.v; pick($('#b-paq'), b); slotsFit(); bUpd(); } });
+$('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); renderPaq(); renderModo(); bUpd(); } });
+$('#b-paq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.paq = b.dataset.v; pick($('#b-paq'), b); slotsFit(); renderModo(); bUpd(); } });
+$('#b-modo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.modo = b.dataset.v; renderModo(); bUpd(); } });
 $('#b-days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.day = b.dataset.i === 'x' ? 'x' : +b.dataset.i; pick($('#b-days'), b); bUpd(); } });
 $('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
 if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita. Te confirmamos la hora por ahí.';
