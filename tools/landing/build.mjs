@@ -63,8 +63,9 @@ ${pie("../")}
 </html>
 `);
 }
-const lista = (para) => ebooks.filter(e => e.para === para && e.enPortada).map(e => `<li><a href="${e.id}/"><img src="assets/portadas/${e.id}.jpg" alt="${e.t1} ${e.t2}" width="900" height="1126" loading="lazy"></a></li>`).join("\n");
-w("index.html", `${head("Guías gratis para hacer música", "Guías y plantillas gratis para cantantes y productores.", "", "voz")}
+const lista = (para) => ebooks.filter(e => e.para === para && e.enPortada).map(e => `<li><a href="../${e.id}/"><img src="../assets/portadas/${e.id}.jpg" alt="${e.t1} ${e.t2}" width="900" height="1126" loading="lazy"></a></li>`).join("\n");
+// La raiz de docs/ queda para la web del estudio.
+w("guias/index.html", `${head("Guías gratis para hacer música", "Guías y plantillas gratis para cantantes y productores.", "../", "voz")}
 <body>
 <main class="lista">
 <h1>Guías gratis <em>para tu música</em></h1>
@@ -72,7 +73,7 @@ w("index.html", `${head("Guías gratis para hacer música", "Guías y plantillas
 <h2>Para cantantes</h2><ul>${lista("cantantes")}</ul>
 <h2>Para productores</h2><ul>${lista("productores")}</ul>
 </main>
-${pie("")}
+${pie("../")}
 </body>
 </html>
 `);

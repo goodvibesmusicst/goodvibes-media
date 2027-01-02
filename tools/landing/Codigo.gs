@@ -6,30 +6,33 @@
 // Cuando tengas el grupo, pega aqui su enlace (https://chat.whatsapp.com/...) y sale un boton al final.
 var GRUPO_WHATSAPP = '';
 
+// Las imagenes del correo salen de la pagina publicada.
+var SITIO = 'https://goodvibesmusicst.github.io/goodvibes-media/';
+
 var COLUMNAS = ['Primer registro', 'Último registro', 'Nombre', 'Correo', 'WhatsApp', 'Perfil',
   'Ebooks pedidos', 'Acepta promociones', 'Fecha de aceptación', 'Código'];
 var C = { PRIMERO: 0, ULTIMO: 1, NOMBRE: 2, CORREO: 3, TELEFONO: 4, PERFIL: 5, EBOOKS: 6, PROMOS: 7, FECHA_PROMOS: 8, CODIGO: 9 };
 
 var EBOOKS = {
-  'voz': ['Tu voz, grabada como se merece', 'Cantante', 'Good-Vibes-VOZ.pdf'],
-  'coro': ['El coro que se pega', 'Cantante', 'Good-Vibes-CORO.pdf'],
-  'maqueta': ['Tu maqueta desde el celular', 'Cantante', 'Good-Vibes-MAQUETA.pdf'],
-  'adlibs': ['El mapa de tus voces', 'Cantante', 'Good-Vibes-ADLIBS.pdf'],
-  'lanzamiento': ['30 días para tu lanzamiento', 'Cantante', 'Good-Vibes-LANZAMIENTO.pdf'],
-  'regalias': ['Tu música, tu plata', 'Cantante', 'Good-Vibes-REGALIAS.pdf'],
-  'errores': ['Que te rinda el estudio', 'Cantante', 'Good-Vibes-ERRORES.pdf'],
-  'sonido': ['Encuentra tu sonido', 'Cantante', 'Good-Vibes-SONIDO.pdf'],
-  'artista': ['Preséntate como artista', 'Cantante', 'Good-Vibes-ARTISTA.pdf'],
-  'mezcla': ['Voces claras en la mezcla', 'Productor', 'Good-Vibes-MEZCLA.pdf'],
-  'plantilla': ['Plantilla GV para voces', 'Productor', 'GV-Plantilla-Voces.zip'],
-  'precio': ['Ponle precio a tu beat', 'Productor', 'Good-Vibes-PRECIO.pdf'],
-  'beats': ['Exclusivo o licencia', 'Productor', 'Good-Vibes-BEATS.pdf'],
-  '808': ['808 y kick sin pelea', 'Productor', 'Good-Vibes-808.pdf'],
-  'stems': ['Stems que no regresan', 'Productor', 'Good-Vibes-STEMS.pdf'],
-  'estudio': ['Tu home studio por etapas', 'Productor', 'Good-Vibes-ESTUDIO.pdf'],
-  'cabina': ['Dirige en la cabina', 'Productor', 'Good-Vibes-CABINA.pdf'],
-  'splits': ['Hoja de splits', 'Productor', 'Good-Vibes-SPLITS.pdf'],
-  'reto': ['Termina tu beat en 7 días', 'Productor', 'Good-Vibes-RETO.pdf']
+  'voz': ['Tu voz, grabada como se merece', 'Cantante', 'Good-Vibes-VOZ.pdf', 'guía'],
+  'coro': ['El coro que se pega', 'Cantante', 'Good-Vibes-CORO.pdf', 'guía'],
+  'maqueta': ['Tu maqueta desde el celular', 'Cantante', 'Good-Vibes-MAQUETA.pdf', 'guía'],
+  'adlibs': ['El mapa de tus voces', 'Cantante', 'Good-Vibes-ADLIBS.pdf', 'guía'],
+  'lanzamiento': ['30 días para tu lanzamiento', 'Cantante', 'Good-Vibes-LANZAMIENTO.pdf', 'guía'],
+  'regalias': ['Tu música, tu plata', 'Cantante', 'Good-Vibes-REGALIAS.pdf', 'guía'],
+  'errores': ['Que te rinda el estudio', 'Cantante', 'Good-Vibes-ERRORES.pdf', 'guía'],
+  'sonido': ['Encuentra tu sonido', 'Cantante', 'Good-Vibes-SONIDO.pdf', 'guía'],
+  'artista': ['Preséntate como artista', 'Cantante', 'Good-Vibes-ARTISTA.pdf', 'plantilla'],
+  'mezcla': ['Voces claras en la mezcla', 'Productor', 'Good-Vibes-MEZCLA.pdf', 'guía'],
+  'plantilla': ['Plantilla GV para voces', 'Productor', 'GV-Plantilla-Voces.zip', 'plantilla'],
+  'precio': ['Ponle precio a tu beat', 'Productor', 'Good-Vibes-PRECIO.pdf', 'guía'],
+  'beats': ['Exclusivo o licencia', 'Productor', 'Good-Vibes-BEATS.pdf', 'guía'],
+  '808': ['808 y kick sin pelea', 'Productor', 'Good-Vibes-808.pdf', 'guía'],
+  'stems': ['Stems que no regresan', 'Productor', 'Good-Vibes-STEMS.pdf', 'guía'],
+  'estudio': ['Tu home studio por etapas', 'Productor', 'Good-Vibes-ESTUDIO.pdf', 'guía'],
+  'cabina': ['Dirige en la cabina', 'Productor', 'Good-Vibes-CABINA.pdf', 'guía'],
+  'splits': ['Hoja de splits', 'Productor', 'Good-Vibes-SPLITS.pdf', 'hoja'],
+  'reto': ['Termina tu beat en 7 días', 'Productor', 'Good-Vibes-RETO.pdf', 'reto']
 };
 
 /** PASO 1. Crea la hoja de contactos y la carpeta de ebooks. Se puede correr otra vez sin perder nada. */
@@ -93,7 +96,7 @@ function registrar_(d) {
     archivos.push({ url: 'https://drive.google.com/uc?export=download&id=' + f.getId() });
   } catch (err) { console.error(err); }
   try {
-    if (MailApp.getRemainingDailyQuota() > 0) { correo_(ebook[0], nombre, correo, f, contacto); enviado = true; }
+    if (MailApp.getRemainingDailyQuota() > 0) { correo_(d.ebook, ebook, nombre, correo, f, contacto, archivos.length ? archivos[0].url : ''); enviado = true; }
   } catch (err) { console.error(err); }
   if (!enviado && !archivos.length) return { ok: false, error: 'Ya tenemos tus datos, pero falló el envío. Escríbenos por Instagram y te lo mandamos.' };
   return { ok: true, enviado: enviado, archivos: archivos, grupo: GRUPO_WHATSAPP };
@@ -135,18 +138,46 @@ function escribir_(hoja, fila, valores) {
   rango.setValues([valores]);
 }
 
-function correo_(titulo, nombre, correo, f, contacto) {
+function correo_(id, ebook, nombre, correo, f, contacto, url) {
+  var titulo = ebook[0], tipo = ebook[3], reto = tipo === 'reto';
   var baja = contacto.promos ? ScriptApp.getService().getUrl() + '?baja=' + encodeURIComponent(contacto.codigo) : '';
-  var zip = /\.zip$/.test(f.getName()) ? 'Descomprime el ZIP y abre primero la guía en PDF.' : 'Va adjunto en este correo.';
-  var texto = 'Hola, ' + nombre + ':\n\nAquí está "' + titulo + '". ' + zip +
-    '\n\n¿Quieres grabar o producir con nosotros? Escríbenos SESIÓN por Instagram: https://ig.me/m/goodvibesmusicst\n\nGood Vibes Music' +
+  var esZip = /\.zip$/.test(f.getName());
+  var entrega = 'Aquí está tu ' + tipo + '. Va ' + (reto ? 'adjunto' : 'adjunta') + ' en este correo' +
+    (esZip ? ': descomprime el ZIP y abre primero la guía en PDF.' : ' para que ' + (reto ? 'lo' : 'la') + ' guardes.');
+  var invita = '¿Quieres grabar o producir con nosotros? Responde este correo con la palabra SESIÓN y te contamos cómo agendar.';
+  var texto = 'Hola, ' + nombre + ':\n\n' + titulo + '\n' + entrega + (url ? '\n\nTambién puedes descargar desde aquí: ' + url : '') + '\n\n' + invita +
+    '\n\nGood Vibes Music\n099 404 7135\nInstagram y Facebook: goodvibesmusicst\nLunes a viernes, 9:30 a 18:00. Otros días u horas, con cita previa.' +
     (baja ? '\n\nPara dejar de recibir promociones: ' + baja : '');
-  var html = '<div style="font-family:Montserrat,Arial,sans-serif;font-size:16px;line-height:1.5;color:#231B34;max-width:520px">' +
-    '<p>Hola, ' + esc_(nombre) + ':</p><p>Aquí está <b>' + esc_(titulo) + '</b>. ' + zip + '</p>' +
-    '<p>¿Quieres grabar o producir con nosotros? <a href="https://ig.me/m/goodvibesmusicst" style="color:#EC1946;font-weight:bold">Escríbenos SESIÓN por Instagram</a>.</p>' +
-    '<p><b>Good Vibes Music</b></p>' +
-    (baja ? '<p style="font-size:13px;color:#6b6478"><a href="' + esc_(baja) + '" style="color:#6b6478">Dejar de recibir promociones</a></p>' : '') + '</div>';
-  MailApp.sendEmail({ to: correo, subject: 'Tu regalo: ' + titulo, body: texto, htmlBody: html, name: 'Good Vibes Music', attachments: [f.getBlob()] });
+  MailApp.sendEmail({ to: correo, subject: 'Tu regalo: ' + titulo, body: texto,
+    htmlBody: html_(id, titulo, tipo, nombre, entrega, invita, url, baja), name: 'Good Vibes Music', attachments: [f.getBlob()] });
+}
+
+/** Tablas y estilos en cada etiqueta: es lo que entienden Gmail, Outlook y Apple Mail. */
+function html_(id, titulo, tipo, nombre, entrega, invita, url, baja) {
+  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;";
+  var p = '<p style="margin:0 0 18px;' + letra + 'font-size:17px;line-height:1.55;color:#231B34">';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ECEAF0"><tr><td align="center" style="padding:20px 10px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:560px">' +
+    '<tr><td bgcolor="#0B0A10"><img src="' + SITIO + 'assets/correo/' + id + '.jpg" alt="' + esc_(titulo) + '" width="560" style="display:block;width:100%;height:auto;border:0;' + letra + 'font-size:24px;font-weight:bold;color:#ffffff"></td></tr>' +
+    '<tr><td style="padding:30px 28px 12px">' +
+    p + 'Hola, <b>' + esc_(nombre) + '</b>:</p>' + p + entrega + '</p>' +
+    (url ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#EC1946" style="border-radius:10px"><a href="' + esc_(url) + '" style="display:block;padding:16px 12px;' + letra + 'font-size:20px;font-weight:bold;color:#ffffff;text-decoration:none">Descargar mi ' + tipo + '</a></td></tr></table><div style="height:26px;line-height:26px">&nbsp;</div>' : '') +
+    p + invita.replace('SESIÓN', '<b style="color:#EC1946">SESIÓN</b>') + '</p></td></tr>' +
+    '<tr><td style="padding:0 28px 26px">' + firma_() + '</td></tr></table>' +
+    (baja ? '<p style="margin:16px 0 0;' + letra + 'font-size:13px;color:#5D566C"><a href="' + esc_(baja) + '" style="color:#5D566C">Dejar de recibir promociones</a></p>' : '') +
+    '</td></tr></table>';
+}
+
+/** La firma de siempre: logo, linea y datos. */
+function firma_() {
+  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#231B34;";
+  var enlace = 'style="color:#231B34;text-decoration:none;font-weight:bold"';
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #DDD9E4" width="100%"><tr>' +
+    '<td width="124" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="124" style="display:block;border:0"></td>' +
+    '<td valign="middle" style="padding:20px 0 0"><div style="border-left:2px solid #EC1946;padding-left:12px;' + letra + '">' +
+    '<a href="tel:+593994047135" ' + enlace + '>099 404 7135</a><br>' +
+    '<a href="https://www.instagram.com/goodvibesmusicst/" ' + enlace + '>@goodvibesmusicst</a><br>' +
+    'Lunes a viernes, 9:30 a 18:00<br>Otros días, con cita previa</div></td></tr></table>';
 }
 
 /** Pagina para darse de baja. Pide un clic, porque algunos correos abren los enlaces solos. */
