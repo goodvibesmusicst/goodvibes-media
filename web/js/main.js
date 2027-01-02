@@ -25,13 +25,13 @@ const COMISION = 0.0575;
 // 25 -> 26.53 · 30 -> 31.84 · 50 -> 53.06 · 60 -> 63.67 · 75 -> 79.58 · 100 -> 106.11 · 150 -> 159.16
 // Si un link está vacío, ese botón de pago no aparece.
 const PAGO_LINKS = {
-  25: '',
-  30: '',
-  50: '',
-  60: '',
-  75: '',
-  100: '',
-  150: ''
+  25: 'https://ppls.me/bgWon8In8OAeKUpNalWXRQ',
+  30: 'https://ppls.me/mP0qpgWzEG03ilcms239Q',
+  50: 'https://ppls.me/gbGKoHnOo0b3BBbvRRA0QA',
+  60: 'https://ppls.me/whbZPvlqt08gp0KhII5zJQ',
+  75: 'https://ppls.me/fpnTEzaXf0PPfHgLkhH1w',
+  100: 'https://ppls.me/H60B6XwJ2SDD2fNdQqd5Zg',
+  150: 'https://ppls.me/LfSLNrW7suNxhaHcOYBA'
 };
 // cal: página de reservas de Google Calendar para ese paquete (si está vacío se usa BOOKING_URL).
 // partes: false = solo pago completo; si no, el cliente elige completo o 2 pagos del 50%.
