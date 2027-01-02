@@ -16,6 +16,8 @@ const GUIAS = {
   c: [['voz', 'Tu voz, grabada como se merece'], ['coro', 'El coro que se pega'], ['maqueta', 'Tu maqueta desde el celular'], ['adlibs', 'El mapa de tus voces'], ['lanzamiento', '30 días para tu lanzamiento'], ['errores', 'Que te rinda el estudio'], ['sonido', 'Encuentra tu sonido'], ['artista', 'Preséntate como artista']],
   p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
 };
+// Reels de Instagram para la sección "Lo más visto": pega el código del link (instagram.com/reel/CODIGO/).
+const REELS = ['DAmts_dMK8r','DPsNe34AGFU','C5zanZBLVXt','C33wzW_L4zt'];
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares, lo que recibe el estudio).
@@ -48,6 +50,7 @@ const SERVICIOS_AGENDA = [
   {t: 'Beat inédito', sesion: false, paq: [
     {id: 'beat', txt: '100% digital', precio: 150}]},
   {t: 'Instrumentos en vivo', sesion: false},
+  {t: 'Distribución', sesion: false},
   {t: 'Sesión completa', sesion: true},
   {t: 'Contenido o video', sesion: true}
 ];
@@ -55,10 +58,10 @@ const CIERRE = 18; // hora de cierre (18:00)
 
 const SERVICIOS = [
   {id: 'grabacion', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
-  {id: 'produccion', img: 'img/n/prod1.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
+  {id: 'produccion', img: 'img/n/produciendo.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
   {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
-  {id: 'lanzamiento', img: 'img/n/alien.jpg', t: 'Lanzamiento', d: 'Te acompañamos con todo lo que tu canción necesita para salir.', tags: 'Portada · Distribución · Plan de estreno'},
-  {id: 'video', img: 'img/n/sesion2.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
+  {id: 'lanzamiento', img: 'img/n/lanzamiento.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
+  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
   ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
@@ -66,7 +69,7 @@ const PASOS = [
   ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
   ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
 ];
-const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
+const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -102,6 +105,14 @@ const sendWA = text => {
   if (WA_NUM || !navigator.clipboard) return go();
   navigator.clipboard.writeText(text).then(go, go);
 };
+
+// ===== Reels de Instagram =====
+if (REELS.length) {
+  $('#reels').hidden = false;
+  $('#reelsRow').innerHTML = REELS.map(c => `<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${esc(c)}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">Ver este video en Instagram</a></blockquote></div>`).join('');
+  const loadIG = () => { if (window.instgrm) return window.instgrm.Embeds.process(); const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); loadIG(); } }, {rootMargin: '600px'}); io.observe($('#reels')); } else loadIG();
+}
 
 // ===== Agenda =====
 const B = {serv: '', day: null, hora: '', paq: null, modo: '1'};
