@@ -146,7 +146,7 @@ function correo_(id, ebook, nombre, correo, f, contacto, url) {
     (esZip ? ': descomprime el ZIP y abre primero la guía en PDF.' : ' para que ' + (reto ? 'lo' : 'la') + ' guardes.');
   var invita = '¿Quieres grabar o producir con nosotros? Responde este correo con la palabra SESIÓN y te contamos cómo agendar.';
   var texto = 'Hola, ' + nombre + ':\n\n' + titulo + '\n' + entrega + (url ? '\n\nTambién puedes descargar desde aquí: ' + url : '') + '\n\n' + invita +
-    '\n\nGood Vibes Music\n099 404 7135\nInstagram y Facebook: goodvibesmusicst\nLunes a viernes, 9:30 a 18:00. Otros días u horas, con cita previa.' +
+    '\n\nGood Vibes Music\n099 404 7135\nhttps://goodvibesmusicst.com\nInstagram y Facebook: goodvibesmusicst\nLunes a viernes, 9:30 a 18:00. Otros días u horas, con cita previa.' +
     (baja ? '\n\nPara dejar de recibir promociones: ' + baja : '');
   MailApp.sendEmail({ to: correo, subject: 'Tu regalo: ' + titulo, body: texto,
     htmlBody: html_(id, titulo, tipo, nombre, entrega, invita, url, baja), name: 'Good Vibes Music', attachments: [f.getBlob()] });
@@ -170,12 +170,13 @@ function html_(id, titulo, tipo, nombre, entrega, invita, url, baja) {
 
 /** La firma de siempre: logo, linea y datos. */
 function firma_() {
-  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#231B34;";
+  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.65;color:#231B34;";
   var enlace = 'style="color:#231B34;text-decoration:none;font-weight:bold"';
   return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #DDD9E4" width="100%"><tr>' +
-    '<td width="112" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="112" style="display:block;border:0"></td>' +
+    '<td width="104" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="104" style="display:block;border:0"></td>' +
     '<td valign="middle" style="padding:20px 0 0"><div style="border-left:2px solid #EC1946;padding-left:12px;' + letra + '">' +
     '<a href="tel:+593994047135" ' + enlace + '>099 404 7135</a><br>' +
+    '<a href="https://goodvibesmusicst.com" ' + enlace + '>goodvibesmusicst.com</a><br>' +
     '<a href="https://www.instagram.com/goodvibesmusicst/" ' + enlace + '>@goodvibesmusicst</a><br>' +
     'Lunes a viernes, 9:30 a 18:00<br>Otros días, con cita previa</div></td></tr></table>';
 }
