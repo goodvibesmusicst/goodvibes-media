@@ -1,0 +1,65 @@
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--negro:#0B0A10;--rojo:#EC1946;--blanco:#fff;--gris:#B9B5C4;--linea:#3A3547;--campo:#17141F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--negro);color:var(--blanco);font:500 17px/1.5 Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+h1{font-weight:800;font-size:clamp(31px,8.6vw,52px);line-height:1.04;text-transform:uppercase;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--rojo);display:block}
+h2{font-weight:800;font-size:21px;line-height:1.2;margin:0 0 12px}
+.sub{font-size:18px;margin:12px 0 24px}
+:focus-visible{outline:3px solid var(--blanco);outline-offset:3px}
+#listo:focus{outline:0}
+
+.portada{position:relative;aspect-ratio:900/760;overflow:hidden}
+.portada img{display:block;width:100%;height:auto}
+.portada:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--negro) 92%)}
+.lado{position:relative;padding:0 20px;margin-top:-24px}
+
+form label{display:block;font-weight:600;font-size:16px;margin:0 0 6px}
+input:not([type=checkbox]),select{width:100%;height:54px;padding:0 14px;margin:0 0 18px;background:var(--campo);color:var(--blanco);border:1px solid #6F6880;border-radius:10px;font:500 17px Montserrat,system-ui,sans-serif}
+input[aria-invalid=true]{border:2px solid var(--rojo)}
+.tel{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.pais{position:relative;height:54px;border:1px solid #6F6880;border-radius:10px;background:var(--campo)}
+.pais span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.pais span:after{content:"";width:8px;height:8px;border:solid var(--blanco);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.pais select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.pais select option{color:#000}
+.pais:focus-within{outline:3px solid var(--blanco);outline-offset:3px}
+.trampa{position:absolute;left:-9999px}
+form .check{display:flex;gap:12px;align-items:flex-start;font-weight:500;line-height:1.4;margin:4px 0 22px;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--rojo)}
+button,.boton{display:block;width:100%;padding:15px 18px;border:0;border-radius:12px;background:var(--rojo);color:var(--blanco);font:800 24px/1.2 Montserrat,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button:hover,.boton:hover{background:#D3123C}
+button:disabled{opacity:.65;cursor:progress}
+.boton{margin:0 0 14px}
+.boton.claro{background:var(--blanco);color:var(--negro);font-size:19px}
+.boton.claro:hover{background:#E4E1EA}
+.error{background:var(--blanco);color:var(--negro);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-weight:600;font-size:16px}
+.legal{font-size:14px;color:var(--gris);margin:16px 0 0}
+
+.dentro{margin-top:44px}
+.dentro ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.dentro li{padding:14px 0;border-bottom:1px solid var(--linea);font-weight:600}
+
+.pie{max-width:1120px;margin:64px auto 0;padding:28px 20px 40px;font-size:15px;color:var(--gris)}
+.pie img{display:block;height:auto}
+
+.lista,.texto{max-width:1120px;margin:0 auto;padding:56px 20px 0}
+.texto{max-width:720px}
+.lista h2{margin:40px 0 16px}
+.texto h2{margin:30px 0 6px}
+.texto p{margin:0}
+.lista ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.lista li a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--linea)}
+.lista li a:hover{border-color:var(--blanco)}
+.lista li img{display:block;width:100%;height:auto}
+
+@media(min-width:860px){
+.regalo{max-width:1120px;margin:0 auto;padding:56px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.portada{aspect-ratio:auto;border-radius:14px;border:1px solid var(--linea)}
+.portada:after{display:none}
+.lado{padding:0;margin:0}
+h1{font-size:46px}
+.lista ul{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+}
