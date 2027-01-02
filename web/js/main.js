@@ -4,7 +4,7 @@
 const WA_LINK = 'https://wa.link/rlee1p';
 // Número de WhatsApp con código de país, sin + ni espacios (ej. 593994047135).
 // Si se llena, los mensajes llegan ya escritos; si no, se copian y se abre WA_LINK.
-const WA_NUM = '';
+const WA_NUM = '593994047135';
 // Página de reservas de Google Calendar (Agenda > Página de reservas). Si se llena, aparece el botón.
 const BOOKING_URL = '';
 // Fotos de la franja Familia GV
@@ -185,7 +185,7 @@ $('#b-paq').addEventListener('click', e => { const b = e.target.closest('button'
 $('#b-modo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.modo = b.dataset.v; renderModo(); bUpd(); } });
 $('#b-days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.day = b.dataset.i === 'x' ? 'x' : +b.dataset.i; pick($('#b-days'), b); bUpd(); } });
 $('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
-if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita. Te confirmamos la hora por ahí.';
+if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita: solo tócale enviar. Tu fecha queda separada cuando confirmamos tu pago.';
 $('#book').addEventListener('submit', e => {
   e.preventDefault();
   const p = !B.serv ? 'Elige un servicio.' : paqs() && !paq() ? 'Elige una opción.' : esSesion() && B.day == null ? 'Elige un día.' : esSesion() && !B.hora ? 'Elige una hora.' : !$('#b-nombre').value.trim() ? 'Escribe tu nombre artístico.' : '';
