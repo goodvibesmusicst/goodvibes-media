@@ -57,11 +57,11 @@ const SERVICIOS_AGENDA = [
 const CIERRE = 18; // hora de cierre (18:00)
 
 const SERVICIOS = [
-  {id: 'grabacion', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
-  {id: 'produccion', img: 'img/n/produciendo.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
-  {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
-  {id: 'lanzamiento', img: 'img/n/lanzamiento.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
-  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Videos de sesión · Reels · Detrás de cámaras'}
+  {id: 'grabacion', bg: 'img/n/voz1.jpg', by: '38%', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
+  {id: 'produccion', bg: 'img/n/nave-fondo.jpg', by: '45%', img: 'img/n/produciendo.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
+  {id: 'mezcla', bg: 'img/n/daw.jpg', by: '40%', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
+  {id: 'lanzamiento', bg: 'img/consola.jpg', by: '44%', img: 'img/n/lanzamiento.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
+  {id: 'video', bg: 'img/estudio.jpg', by: '42%', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Videos de sesión · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
   ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
@@ -84,7 +84,7 @@ const half = Math.ceil(FAMILIA.length / 2);
 const r1 = FAMILIA.slice(0, half), r2 = FAMILIA.slice(half);
 $('#row1').innerHTML = [...r1, ...r1].map(art).join('');
 $('#row2').innerHTML = [...r2, ...r2].map(art).join('');
-$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}" style="--img:url(/${s.img})"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
+$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}" style="--img:url(/${s.bg || s.img});--by:${s.by || '40%'}"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
 $('#procT').insertAdjacentHTML('beforeend', PASOS.map((p, i) => `<article class="pc"><img src="${p[2]}" alt="" loading="lazy"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join(''));
 
 // ===== Guías =====

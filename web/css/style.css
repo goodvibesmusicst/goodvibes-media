@@ -402,7 +402,7 @@ body{font-weight:500}
 @media(max-width:760px){.agenda.sec{padding-top:240px}}
 /* Servicios: la foto aparece como fondo de la fila, sin tapar el texto */
 .svc-img{display:none!important}
-.svc-i::before{background:linear-gradient(90deg,rgba(5,4,7,.6) 0%,rgba(5,4,7,0) 45%,rgba(5,4,7,.6) 100%),var(--img) center 40%/cover no-repeat;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.svc-i::before{background:linear-gradient(90deg,rgba(5,4,7,.6) 0%,rgba(5,4,7,0) 45%,rgba(5,4,7,.6) 100%),var(--img) center var(--by,40%)/cover no-repeat;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .svc-i::after{content:"";position:absolute;left:calc(var(--pad)*-1);top:0;bottom:0;width:4px;background:var(--red);transform:scaleY(0);transition:transform .5s cubic-bezier(.7,0,.2,1) .1s;z-index:1}
 .svc-i:hover::before{transform:none;clip-path:inset(0 0 0 0)}
 .svc-i:hover::after{transform:scaleY(1)}
