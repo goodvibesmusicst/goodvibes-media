@@ -27,7 +27,7 @@ const ANTICIPO = 0.5;
 const SERVICIOS_AGENDA = [
   {t: 'Grabación de voz', sesion: true, paq: [
     {id: '1h', txt: '1 hora', horas: 1, precio: 25, pago: '', cal: 'https://calendar.app.google/dTTePvRbswJYeqtH9'},
-    {id: '3h', txt: '3 horas', horas: 3, precio: 60, pago: ''}]},
+    {id: '3h', txt: '3 horas', horas: 3, precio: 60, pago: '', cal: 'https://calendar.app.google/rGTb7EToRRSTbw378'}]},
   {t: 'Mezcla y máster', sesion: false, paq: [
     {id: 'mez', txt: 'Solo mezcla', precio: 100, pago: ''},
     {id: 'mas', txt: 'Solo máster', precio: 100, pago: ''},
