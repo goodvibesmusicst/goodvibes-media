@@ -17,7 +17,7 @@ const GUIAS = {
   p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
 };
 // Reels de Instagram para la sección "Lo más visto": pega el código del link (instagram.com/reel/CODIGO/).
-const REELS = ['DAmts_dMK8r'];
+const REELS = ['DAmts_dMK8r','DPsNe34AGFU','C5zanZBLVXt','C33wzW_L4zt'];
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares, lo que recibe el estudio).
