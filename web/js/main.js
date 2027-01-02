@@ -8,8 +8,8 @@ const WA_NUM = '593994047135';
 // Página de reservas de Google Calendar (Agenda > Página de reservas). Si se llena, aparece el botón.
 const BOOKING_URL = '';
 // Fotos de la franja Familia GV
-const FAMILIA = ['img/n/voz1-t.jpg', 'img/fam/03.jpg', 'img/n/prod1-t.jpg', 'img/fam/06.jpg', 'img/n/artista1-t.jpg', 'img/fam/04.jpg', 'img/n/dueto-t.jpg', 'img/fam/10.jpg', 'img/n/alien-t.jpg', 'img/fam/07.jpg', 'img/n/rojo-t.jpg',
-  'img/n/voz2-t.jpg', 'img/fam/02.jpg', 'img/n/prod2-t.jpg', 'img/fam/11.jpg', 'img/n/sesion2-t.jpg', 'img/fam/01.jpg', 'img/n/prod3-t.jpg', 'img/fam/05.jpg', 'img/n/daw-t.jpg', 'img/fam/12.jpg', 'img/n/retrato-t.jpg'];
+const FAMILIA = ['img/n/voz1-t.jpg', 'img/fam/08.jpg', 'img/n/prod1-t.jpg', 'img/fam/06.jpg', 'img/n/artista1-t.jpg', 'img/fam/04.jpg', 'img/n/dueto-t.jpg', 'img/fam/10.jpg', 'img/n/alien-t.jpg', 'img/fam/07.jpg', 'img/n/rojo-t.jpg',
+  'img/n/voz2-t.jpg', 'img/fam/16.jpg', 'img/n/prod2-t.jpg', 'img/fam/15.jpg', 'img/n/sesion2-t.jpg', 'img/fam/01.jpg', 'img/n/prod3-t.jpg', 'img/fam/22.jpg', 'img/n/daw-t.jpg', 'img/fam/12.jpg', 'img/n/retrato-t.jpg'];
 // Guías gratis (en la web de guías)
 const GUIAS_URL = 'https://goodvibesmusicst.github.io/goodvibes-media/';
 const GUIAS = {
@@ -17,7 +17,7 @@ const GUIAS = {
   p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
 };
 // Reels de Instagram para la sección "Lo más visto": pega el código del link (instagram.com/reel/CODIGO/).
-const REELS = ['DAmts_dMK8r','DPsNe34AGFU','C5zanZBLVXt','C33wzW_L4zt'];
+const REELS = [];
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares, lo que recibe el estudio).
@@ -61,15 +61,15 @@ const SERVICIOS = [
   {id: 'produccion', img: 'img/n/produciendo.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
   {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
   {id: 'lanzamiento', img: 'img/n/lanzamiento.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
-  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
+  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Videos de sesión · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
   ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
   ['Sesión en La Nave', 'Grabamos y producimos juntos, con dirección y buena vibra.', 'img/n/dueto.jpg'],
   ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
-  ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
+  ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/n/sesion2.jpg']
 ];
-const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
+const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Familia GV'];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -84,7 +84,7 @@ const half = Math.ceil(FAMILIA.length / 2);
 const r1 = FAMILIA.slice(0, half), r2 = FAMILIA.slice(half);
 $('#row1').innerHTML = [...r1, ...r1].map(art).join('');
 $('#row2').innerHTML = [...r2, ...r2].map(art).join('');
-$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
+$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}"><img class="thumb" src="${s.img}" alt="" ><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
 $('#procT').insertAdjacentHTML('beforeend', PASOS.map((p, i) => `<article class="pc"><img src="${p[2]}" alt="" loading="lazy"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join(''));
 
 // ===== Guías =====
