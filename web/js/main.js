@@ -84,7 +84,7 @@ const half = Math.ceil(FAMILIA.length / 2);
 const r1 = FAMILIA.slice(0, half), r2 = FAMILIA.slice(half);
 $('#row1').innerHTML = [...r1, ...r1].map(art).join('');
 $('#row2').innerHTML = [...r2, ...r2].map(art).join('');
-$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
+$('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}" style="--img:url(/${s.img})"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
 $('#procT').insertAdjacentHTML('beforeend', PASOS.map((p, i) => `<article class="pc"><img src="${p[2]}" alt="" loading="lazy"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join(''));
 
 // ===== Guías =====
