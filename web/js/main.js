@@ -48,6 +48,7 @@ const SERVICIOS_AGENDA = [
   {t: 'Beat inédito', sesion: false, paq: [
     {id: 'beat', txt: '100% digital', precio: 150}]},
   {t: 'Instrumentos en vivo', sesion: false},
+  {t: 'Distribución', sesion: false},
   {t: 'Sesión completa', sesion: true},
   {t: 'Contenido o video', sesion: true}
 ];
@@ -57,7 +58,7 @@ const SERVICIOS = [
   {id: 'grabacion', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
   {id: 'produccion', img: 'img/n/prod1.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
   {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
-  {id: 'lanzamiento', img: 'img/n/alien.jpg', t: 'Lanzamiento', d: 'Te acompañamos con todo lo que tu canción necesita para salir.', tags: 'Portada · Distribución · Plan de estreno'},
+  {id: 'lanzamiento', img: 'img/n/alien.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
   {id: 'video', img: 'img/n/sesion2.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
@@ -66,7 +67,7 @@ const PASOS = [
   ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
   ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
 ];
-const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
+const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
