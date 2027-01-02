@@ -173,7 +173,7 @@ function firma_() {
   var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.65;color:#231B34;";
   var enlace = 'style="color:#231B34;text-decoration:none;font-weight:bold"';
   return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #DDD9E4" width="100%"><tr>' +
-    '<td width="112" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="112" style="display:block;border:0"></td>' +
+    '<td width="104" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="104" style="display:block;border:0"></td>' +
     '<td valign="middle" style="padding:20px 0 0"><div style="border-left:2px solid #EC1946;padding-left:12px;' + letra + '">' +
     '<a href="tel:+593994047135" ' + enlace + '>099 404 7135</a><br>' +
     '<a href="https://goodvibesmusicst.com" ' + enlace + '>goodvibesmusicst.com</a><br>' +
