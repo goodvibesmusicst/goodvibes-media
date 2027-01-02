@@ -59,4 +59,10 @@ post({ ...base, correo: "e@e.com", nombre: "<b>x" }); assert.ok(!correos.at(-1).
 assert.ok(!g.doGet({ parameter: { baja: "</script><script>" } }).h.includes("</script><script>"));
 // las palabras y los archivos coinciden con las paginas
 assert.deepEqual(Object.keys(g.EBOOKS).sort(), ebooks.map(e => e.id).sort());
+for (const e of ebooks) { assert.equal(g.EBOOKS[e.id][3], e.tipo); assert.ok(fs.existsSync(new URL(`../../docs/assets/correo/${e.id}.jpg`, import.meta.url))); }
+if (process.argv[2]) for (const [id, promos] of [["voz", true], ["plantilla", false], ["reto", false]]) { // muestras para verlas en el navegador
+  post({ ...base, ebook: id, correo: id + "@m.com", promos }); fs.writeFileSync(`${process.argv[2]}/${id}.html`, correos.at(-1).htmlBody); 
+  // firma suelta, para pegarla en la configuracion de Gmail
+  fs.writeFileSync(`${process.argv[2]}/firma-gmail.html`, `<!doctype html><meta charset="utf-8"><title>Firma Good Vibes Music</title><body style="margin:40px;background:#fff">${g.firma_().replace("border-top:1px solid #DDD9E4", "")}`);
+}
 console.log("Todo bien");
