@@ -19,13 +19,14 @@ const GUIAS = {
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares). El anticipo para separar la fecha es ANTICIPO del total.
+// cal: página de reservas de Google Calendar para ese paquete (si está vacío se usa BOOKING_URL).
 // pago: link de cobro de Payphone para ese paquete (monto = anticipo). Si está vacío, no sale el botón de pago.
 const ANTICIPO = 0.5;
 // sesion: true pide día y hora; false (mezcla, máster, beats) solo pide tus datos.
 // Sin paquetes = precio a cotizar por WhatsApp.
 const SERVICIOS_AGENDA = [
   {t: 'Grabación de voz', sesion: true, paq: [
-    {id: '1h', txt: '1 hora', horas: 1, precio: 25, pago: ''},
+    {id: '1h', txt: '1 hora', horas: 1, precio: 25, pago: '', cal: 'https://calendar.app.google/dTTePvRbswJYeqtH9'},
     {id: '3h', txt: '3 horas', horas: 3, precio: 60, pago: ''}]},
   {t: 'Mezcla y máster', sesion: false, paq: [
     {id: 'mez', txt: 'Solo mezcla', precio: 100, pago: ''},
@@ -144,14 +145,14 @@ const bUpd = () => {
   } else if (B.serv && !paqs()) { $('#bSum').textContent += ' · Precio a medida: te cotizamos por WhatsApp'; }
   const pay = p && p.pago;
   $('#bPay').hidden = !pay; if (pay) $('#bPay').href = p.pago;
-  $('#bCal').hidden = !BOOKING_URL || !esSesion();
+  const cal = (p && p.cal) || (esSesion() ? BOOKING_URL : '');
+  $('#bCal').hidden = !cal; if (cal) $('#bCal').href = cal;
   $('#bErr').textContent = '';
 };
 $('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); renderPaq(); bUpd(); } });
 $('#b-paq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.paq = b.dataset.v; pick($('#b-paq'), b); slotsFit(); bUpd(); } });
 $('#b-days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.day = b.dataset.i === 'x' ? 'x' : +b.dataset.i; pick($('#b-days'), b); bUpd(); } });
 $('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
-if (BOOKING_URL) $('#bCal').href = BOOKING_URL;
 if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita. Te confirmamos la hora por ahí.';
 $('#book').addEventListener('submit', e => {
   e.preventDefault();
