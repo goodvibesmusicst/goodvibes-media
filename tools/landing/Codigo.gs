@@ -170,7 +170,7 @@ function html_(id, titulo, tipo, nombre, entrega, invita, url, baja) {
 
 /** La firma de siempre: logo, linea y datos. */
 function firma_() {
-  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#231B34;";
+  var letra = "font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.65;color:#231B34;";
   var enlace = 'style="color:#231B34;text-decoration:none;font-weight:bold"';
   return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #DDD9E4" width="100%"><tr>' +
     '<td width="112" valign="middle" style="padding:20px 12px 0 0"><img src="' + SITIO + 'assets/correo/firma-logo.png" alt="Good Vibes Music" width="112" style="display:block;border:0"></td>' +
