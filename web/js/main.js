@@ -132,7 +132,7 @@ const renderPaq = () => {
   slotsFit();
 };
 const precioTxt = () => { const p = paq(); return p ? `${p.txt} · Total ${usd(p.precio)} · Anticipo ${usd(p.precio * ANTICIPO)}` : ''; };
-const bMsg = () => `Hola Good Vibes, quiero agendar una sesión.\n\nServicio: ${B.serv}${paq() ? `\nPaquete: ${precioTxt()}` : ''}${esSesion() ? `\nDía: ${dayTxt()}\nHora: ${B.hora}` : ''}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
+const bMsg = () => `Hola Good Vibes, ${esSesion() ? 'quiero agendar una sesión' : 'quiero pedir un trabajo'}.\n\nServicio: ${B.serv}${paq() ? `\nPaquete: ${precioTxt()}` : ''}${esSesion() ? `\nDía: ${dayTxt()}\nHora: ${B.hora}` : ''}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
 const bUpd = () => {
   const p = paq();
   $('#bSum').textContent = !esSesion() ? `${B.serv}${p ? ' · ' + p.txt : ''}` : B.serv && B.day != null && B.hora ? `${B.serv} · ${dayTxt()} · ${B.hora}` : 'Elige servicio, día y hora.';
