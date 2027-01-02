@@ -368,7 +368,7 @@ body{font-weight:500}
 #heroT{font-size:clamp(34px,9.6vw,150px)}
 
 /* reels de Instagram */
-.reels-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-bottom:34px;justify-items:center}
+.reels-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,400px));justify-content:center;gap:24px;margin:0 auto 34px;max-width:848px}
 .reel{width:100%;max-width:400px}
 .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border-radius:14px!important;overflow:hidden}
 .reel blockquote a{display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;background:#15121d;border:1px solid rgba(255,255,255,.1);color:#fff;font:800 13px var(--d);text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
