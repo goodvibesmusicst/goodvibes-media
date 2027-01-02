@@ -8,8 +8,8 @@ const WA_NUM = '593994047135';
 // Página de reservas de Google Calendar (Agenda > Página de reservas). Si se llena, aparece el botón.
 const BOOKING_URL = '';
 // Fotos de la franja Familia GV
-const FAMILIA = ['img/n/voz1-t.jpg', 'img/fam/03.jpg', 'img/n/prod1-t.jpg', 'img/fam/06.jpg', 'img/n/artista1-t.jpg', 'img/fam/04.jpg', 'img/n/dueto-t.jpg', 'img/fam/10.jpg', 'img/n/alien-t.jpg', 'img/fam/07.jpg', 'img/n/rojo-t.jpg',
-  'img/n/voz2-t.jpg', 'img/fam/02.jpg', 'img/n/prod2-t.jpg', 'img/fam/11.jpg', 'img/n/sesion2-t.jpg', 'img/fam/01.jpg', 'img/n/prod3-t.jpg', 'img/fam/05.jpg', 'img/n/daw-t.jpg', 'img/fam/12.jpg', 'img/n/retrato-t.jpg'];
+const FAMILIA = ['img/n/voz1-t.jpg', 'img/fam/08.jpg', 'img/n/prod1-t.jpg', 'img/fam/06.jpg', 'img/n/artista1-t.jpg', 'img/fam/04.jpg', 'img/n/dueto-t.jpg', 'img/fam/10.jpg', 'img/n/alien-t.jpg', 'img/fam/07.jpg', 'img/n/rojo-t.jpg',
+  'img/n/voz2-t.jpg', 'img/fam/16.jpg', 'img/n/prod2-t.jpg', 'img/fam/15.jpg', 'img/n/sesion2-t.jpg', 'img/fam/01.jpg', 'img/n/prod3-t.jpg', 'img/fam/22.jpg', 'img/n/daw-t.jpg', 'img/fam/12.jpg', 'img/n/retrato-t.jpg'];
 // Guías gratis (en la web de guías)
 const GUIAS_URL = 'https://goodvibesmusicst.github.io/goodvibes-media/';
 const GUIAS = {
@@ -67,7 +67,7 @@ const PASOS = [
   ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
   ['Sesión en La Nave', 'Grabamos y producimos juntos, con dirección y buena vibra.', 'img/n/dueto.jpg'],
   ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
-  ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
+  ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/n/sesion2.jpg']
 ];
 const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Familia GV'];
 
