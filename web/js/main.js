@@ -17,7 +17,7 @@ const GUIAS = {
   p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
 };
 // Reels de Instagram para la sección "Lo más visto": pega el código del link (instagram.com/reel/CODIGO/).
-const REELS = ['DAmts_dMK8r','DPsNe34AGFU','C5zanZBLVXt','C33wzW_L4zt'];
+const REELS = [];
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares, lo que recibe el estudio).
@@ -61,7 +61,7 @@ const SERVICIOS = [
   {id: 'produccion', img: 'img/n/produciendo.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
   {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
   {id: 'lanzamiento', img: 'img/n/lanzamiento.jpg', t: 'Lanzamiento y distribución', d: 'Distribuimos tu canción a todas las plataformas digitales, con todo lo que necesita para salir. Cotiza por WhatsApp.', tags: 'Distribución digital · Portada · Plan de estreno'},
-  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
+  {id: 'video', img: 'img/n/contenido.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Videos de sesión · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
   ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
@@ -69,7 +69,7 @@ const PASOS = [
   ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
   ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
 ];
-const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
+const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Distribución', 'Lanzamientos', 'Familia GV'];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
