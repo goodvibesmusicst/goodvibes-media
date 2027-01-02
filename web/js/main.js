@@ -1,23 +1,35 @@
 {
 // ===== Configuración =====
-// Número de WhatsApp del estudio con código de país, sin + ni espacios (ej. 5939XXXXXXXX)
-const WHATSAPP = '';
-// Cifras de la sección de números (cámbialas por las reales)
-const STATS = [[5, '+', 'Años creando'], [60, '+', 'Artistas'], [250, '+', 'Canciones'], [1, 'M+', 'Reproducciones']];
-// Artistas de la Familia GV: [foto, nombre, rol]
-const FAMILIA = Array.from({length: 22}, (_, i) => [`img/fam/${String(i + 1).padStart(2, '0')}.jpg`, 'Artista GV', ['Voz', 'Rap', 'Productor', 'Cantautora'][i % 4]]);
+// Enlace de WhatsApp del estudio para cotizar
+const WA_LINK = 'https://wa.link/rlee1p';
+// Número de WhatsApp con código de país, sin + ni espacios (ej. 593994047135).
+// Si se llena, los mensajes llegan ya escritos; si no, se copian y se abre WA_LINK.
+const WA_NUM = '';
+// Página de reservas de Google Calendar (Agenda > Página de reservas). Si se llena, aparece el botón.
+const BOOKING_URL = '';
+// Fotos de la franja Familia GV
+const FAMILIA = ['img/n/voz1-t.jpg', 'img/fam/03.jpg', 'img/n/prod1-t.jpg', 'img/fam/06.jpg', 'img/n/artista1-t.jpg', 'img/fam/04.jpg', 'img/n/dueto-t.jpg', 'img/fam/10.jpg', 'img/n/alien-t.jpg', 'img/fam/07.jpg', 'img/n/rojo-t.jpg',
+  'img/n/voz2-t.jpg', 'img/fam/02.jpg', 'img/n/prod2-t.jpg', 'img/fam/11.jpg', 'img/n/sesion2-t.jpg', 'img/fam/01.jpg', 'img/n/prod3-t.jpg', 'img/fam/05.jpg', 'img/n/daw-t.jpg', 'img/fam/12.jpg', 'img/n/retrato-t.jpg'];
+// Guías gratis (en la web de guías)
+const GUIAS_URL = 'https://goodvibesmusicst.github.io/goodvibes-media/';
+const GUIAS = {
+  c: [['voz', 'Tu voz, grabada como se merece'], ['coro', 'El coro que se pega'], ['maqueta', 'Tu maqueta desde el celular'], ['adlibs', 'El mapa de tus voces'], ['lanzamiento', '30 días para tu lanzamiento'], ['errores', 'Que te rinda el estudio'], ['sonido', 'Encuentra tu sonido'], ['artista', 'Preséntate como artista']],
+  p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
+};
+// Horas que se ofrecen de lunes a viernes
+const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 
 const SERVICIOS = [
-  {id: 'grabacion', img: 'img/grabacion.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
-  {id: 'produccion', img: 'img/prod.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
-  {id: 'mezcla', img: 'img/mezcla.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
-  {id: 'lanzamiento', img: 'img/equipo.jpg', t: 'Lanzamiento', d: 'Te acompañamos con todo lo que tu canción necesita para salir.', tags: 'Portada · Distribución · Plan de estreno'},
-  {id: 'video', img: 'img/neon2.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
+  {id: 'grabacion', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
+  {id: 'produccion', img: 'img/n/prod1.jpg', t: 'Producción', d: 'Beats desde cero o producción sobre tu idea, en el género que quieras.', tags: 'Beats originales · Arreglos · Urbano y pop'},
+  {id: 'mezcla', img: 'img/n/daw.jpg', t: 'Mezcla y master', d: 'El volumen, la claridad y el golpe que piden Spotify, radio y redes.', tags: 'Mezcla · Master · Revisiones'},
+  {id: 'lanzamiento', img: 'img/n/alien.jpg', t: 'Lanzamiento', d: 'Te acompañamos con todo lo que tu canción necesita para salir.', tags: 'Portada · Distribución · Plan de estreno'},
+  {id: 'video', img: 'img/n/sesion2.jpg', t: 'Contenido', d: 'Videos de sesión y piezas para redes grabadas en el estudio.', tags: 'Sesiones GV · Reels · Detrás de cámaras'}
 ];
 const PASOS = [
-  ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/fam/16.jpg'],
-  ['Sesión en el estudio', 'Grabamos y producimos juntos, con dirección y buena vibra.', 'img/fam/05.jpg'],
-  ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/mezcla.jpg'],
+  ['Nos mandas tu demo', 'Una nota de voz, una maqueta o solo la letra. Lo escuchamos y te decimos qué necesita.', 'img/n/prod3.jpg'],
+  ['Sesión en La Nave', 'Grabamos y producimos juntos, con dirección y buena vibra.', 'img/n/dueto.jpg'],
+  ['Mezcla y master', 'Le damos el sonido final para que compita con lo que suena en plataformas.', 'img/n/consola-top.jpg'],
   ['Estreno', 'Portada, distribución y plan de lanzamiento para que tu tema llegue a más gente.', 'img/familia2.jpg']
 ];
 const TICK = ['Grabación', 'Producción', 'Beats', 'Mezcla', 'Master', 'Lanzamientos', 'Sesiones GV', 'Familia GV'];
@@ -30,14 +42,62 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 // ===== Contenido =====
 $('#yr').textContent = new Date().getFullYear();
 $('#tick').innerHTML = [...TICK, ...TICK, ...TICK, ...TICK].map(w => `<span>${w}</span>`).join('');
-$('#stats').innerHTML = STATS.map(s => `<div class="stat"><b data-n="${s[0]}" data-s="${esc(s[1])}">${s[0]}${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('');
-const art = a => `<figure class="art"><div class="ph"><img src="${a[0]}" alt="${esc(a[1])}" loading="lazy"></div><figcaption>${esc(a[1])}<small>${esc(a[2])}</small></figcaption></figure>`;
+const art = a => `<figure class="art"><div class="ph"><img src="${a}" alt="" loading="lazy"></div></figure>`;
 const half = Math.ceil(FAMILIA.length / 2);
 const r1 = FAMILIA.slice(0, half), r2 = FAMILIA.slice(half);
 $('#row1').innerHTML = [...r1, ...r1].map(art).join('');
 $('#row2').innerHTML = [...r2, ...r2].map(art).join('');
 $('#svcL').innerHTML = SERVICIOS.map(s => `<li><a class="svc-i" href="#propuesta" data-pick="${s.id}" data-img="${s.img}"><img class="thumb" src="${s.img}" alt="" loading="lazy"><h3>${s.t}</h3><p>${s.d}<span class="tags">${s.tags}</span></p><span class="go">→</span></a></li>`).join('');
 $('#procT').insertAdjacentHTML('beforeend', PASOS.map((p, i) => `<article class="pc"><img src="${p[2]}" alt="" loading="lazy"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join(''));
+
+// ===== Guías =====
+const gRow = $('#gRow');
+const showG = k => {
+  gRow.innerHTML = GUIAS[k].map(g => `<a class="g-card" href="${GUIAS_URL}${g[0]}/" target="_blank" rel="noopener"><img src="img/guias/${g[0]}.jpg" alt="${esc(g[1])}" loading="lazy"><i>→</i></a>`).join('');
+  document.querySelectorAll('.g-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === k));
+};
+document.querySelectorAll('.g-tabs button').forEach(b => b.addEventListener('click', () => showG(b.dataset.g)));
+showG('c');
+
+// ===== WhatsApp =====
+const waHref = text => WA_NUM ? `https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}` : WA_LINK;
+if (WA_NUM) document.querySelectorAll('a.wa-l').forEach(a => a.href = `https://wa.me/${WA_NUM}`);
+// Abre WhatsApp con el mensaje; sin número, primero lo copia para pegarlo
+const sendWA = text => {
+  const go = () => { const a = document.createElement('a'); a.href = waHref(text); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (WA_NUM || !navigator.clipboard) return go();
+  navigator.clipboard.writeText(text).then(go, go);
+};
+
+// ===== Agenda =====
+const B = {serv: '', day: null, hora: ''};
+const bServ = ['Grabación', 'Producción / beat', 'Mezcla y master', 'Sesión completa', 'Contenido o video'];
+$('#b-serv').innerHTML = bServ.map(x => `<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const days = [];
+for (let d = new Date(), i = 0; days.length < 12 && i < 30; i++) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1);
+  if (x.getDay() > 0 && x.getDay() < 6) days.push(x);
+}
+$('#b-days').innerHTML = days.map((x, i) => `<button type="button" class="day" aria-pressed="false" data-i="${i}" aria-label="${DIAS[x.getDay()]} ${x.getDate()} de ${MESES[x.getMonth()]}"><small>${DIAS[x.getDay()]}</small><b>${x.getDate()}</b><small>${MESES[x.getMonth()]}</small></button>`).join('') +
+  `<button type="button" class="day" aria-pressed="false" data-i="x"><small>Otro</small><b>+</b><small>día</small></button>`;
+$('#b-slots').innerHTML = HORAS.map(h => `<button type="button" class="slot" aria-pressed="false" data-v="${h}">${h}</button>`).join('') + `<button type="button" class="slot alt" aria-pressed="false" data-v="Otro horario (cita previa)">Otro horario</button>`;
+const pick = (box, el) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
+const dayTxt = () => B.day === 'x' ? 'Otro día (cita previa)' : B.day != null ? `${DIAS[days[B.day].getDay()]} ${days[B.day].getDate()} de ${MESES[days[B.day].getMonth()]}` : '';
+const bMsg = () => `Hola Good Vibes, quiero agendar una sesión.\n\nServicio: ${B.serv}\nDía: ${dayTxt()}\nHora: ${B.hora}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
+const bUpd = () => { $('#bSum').textContent = B.serv && B.day != null && B.hora ? `${B.serv} · ${dayTxt()} · ${B.hora}` : 'Elige servicio, día y hora.'; $('#bErr').textContent = ''; };
+$('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); bUpd(); } });
+$('#b-days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.day = b.dataset.i === 'x' ? 'x' : +b.dataset.i; pick($('#b-days'), b); bUpd(); } });
+$('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
+if (BOOKING_URL) { $('#bCal').href = BOOKING_URL; $('#bCal').hidden = false; }
+if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita. Te confirmamos la hora por ahí.';
+$('#book').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = !B.serv ? 'Elige un servicio.' : B.day == null ? 'Elige un día.' : !B.hora ? 'Elige una hora.' : !$('#b-nombre').value.trim() ? 'Escribe tu nombre artístico.' : '';
+  if (p) { $('#bErr').textContent = p; return; }
+  sendWA(bMsg());
+  $('#bSum').textContent = '¡Listo! Si WhatsApp no se abrió, escríbenos al 099 404 7135.';
+});
 
 // ===== Menú =====
 const burger = $('#burger'), menu = $('#menu');
@@ -81,8 +141,7 @@ const show = () => {
   if (step === 5) {
     const m = msg();
     $('#sum').textContent = m;
-    const wa = $('#sendWa');
-    if (WHATSAPP) wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`; else wa.style.display = 'none';
+    $('#sendWa').href = waHref(m);
   }
 };
 const check = () => {
@@ -99,10 +158,7 @@ $('#copy').addEventListener('click', e => {
   navigator.clipboard.writeText(msg()).then(() => b.textContent = 'Copiado', () => b.textContent = 'Selecciona y copia el texto');
 });
 show();
-if (WHATSAPP) {
-  $('#fab').href = `https://wa.me/${WHATSAPP}`;
-  $('#waTxt').innerHTML = `<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>`;
-}
+$('#sendWa').addEventListener('click', e => { e.preventDefault(); sendWA(msg()); });
 
 // ===== Header =====
 const hdr = $('#hdr');
@@ -195,12 +251,6 @@ if (!hasG || reduce) {
   });
   gsap.to('.hero-in', {yPercent: 30, autoAlpha: .2, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
 
-  // contadores
-  document.querySelectorAll('.stat b').forEach(b => {
-    const n = +b.dataset.n, s = b.dataset.s, o = {v: 0};
-    b.textContent = '0' + s;
-    gsap.to(o, {v: n, duration: 2.2, ease: 'power3.out', scrollTrigger: {trigger: b, start: 'top 90%'}, onUpdate: () => b.textContent = Math.round(o.v) + s});
-  });
 
   // marquesinas que aceleran con la velocidad del scroll
   const rows = document.querySelectorAll('.row, .tick-t, .big-t');

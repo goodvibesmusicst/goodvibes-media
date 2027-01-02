@@ -1,8 +1,8 @@
 :root{
   color-scheme:dark;
-  --bg:#050407;--s1:#0d0a11;--s2:#141018;--plum:#231B34;
+  --bg:#0B0A10;--s1:#0d0a11;--s2:#141018;--plum:#231B34;
   --red:#EC1946;--blue:#3B5BFF;--ink:#fff;--mute:#a59eb2;--line:rgba(255,255,255,.12);
-  --d:'Unbounded',Inter,system-ui,sans-serif;--t:Inter,system-ui,sans-serif;
+  --d:'Isidora Sans',Montserrat,system-ui,sans-serif;--t:'Isidora Sans',Montserrat,system-ui,sans-serif;
   --pad:max(4vw,18px);
 }
 *{box-sizing:border-box;min-width:0}
@@ -20,11 +20,11 @@ p{margin:0 0 16px}
 .sec{position:relative;padding-block:clamp(90px,12vw,180px)}
 
 /* tipografía */
-.h-xl,.h-l,.h-m{font-family:var(--d);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;margin:0}
+.h-xl,.h-l,.h-m{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;margin:0}
 .h-xl{font-size:clamp(48px,9.6vw,168px)}
 .h-l{font-size:clamp(38px,6.4vw,104px)}
 .h-m{font-size:clamp(30px,4vw,62px)}
-.o{display:block;color:transparent;-webkit-text-stroke:1.5px #fff;font-weight:600}
+.o{display:block;color:transparent;-webkit-text-stroke:1.6px #fff;font-weight:800}
 .h-xl em{font-style:normal;color:var(--red)}
 
 /* botones */
@@ -68,8 +68,9 @@ p{margin:0 0 16px}
 .hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:18px var(--pad);transition:background .4s,padding .4s,transform .5s}
 .hdr.solid{background:rgba(5,4,7,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px;border-bottom:1px solid var(--line)}
 .hdr.hide{transform:translateY(-100%)}
-.brand{display:flex;align-items:center;gap:12px;font:800 11px/1.1 var(--d);text-transform:uppercase;letter-spacing:.04em}
-.brand img{width:40px;height:40px}
+.brand{display:flex;align-items:center}
+.brand img{height:46px;width:auto}
+.hdr.solid .brand img{height:38px}
 .nav{display:flex;gap:4px;margin-inline:auto}
 .nav a{position:relative;font:500 11px var(--d);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;opacity:.8;transition:opacity .3s}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .4s}
@@ -90,7 +91,7 @@ p{margin:0 0 16px}
 .menu a:nth-child(even){color:transparent;-webkit-text-stroke:1px #fff}
 .menu p{margin-top:auto;color:var(--mute);font-size:14px}
 @media(max-width:1060px){.nav{display:none}.burger{display:block}.hdr-r{margin-left:auto}}
-@media(max-width:560px){.hdr .btn.sm,.soc{display:none}.brand span{display:none}}
+@media(max-width:560px){.hdr .btn.sm,.soc{display:none}.brand img{height:38px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:120px var(--pad) 28px}
@@ -116,7 +117,7 @@ p{margin:0 0 16px}
 .tick-t{display:flex;width:max-content;animation:mq 30s linear infinite}
 .tick-t span{display:flex;align-items:center;gap:40px;padding-right:40px;font:800 clamp(18px,2.2vw,30px) var(--d);text-transform:uppercase;white-space:nowrap}
 .tick-t span:nth-child(even){color:transparent;-webkit-text-stroke:1px #fff}
-.tick-t span::after{content:"";width:22px;height:22px;background:url(../img/isotipo-blanco.png) center/contain no-repeat}
+.tick-t span::after{content:"";width:22px;height:22px;background:url(../img/iso-b.svg) center/contain no-repeat}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* la casa */
@@ -276,7 +277,7 @@ p{margin:0 0 16px}
 .big-t span{font:900 clamp(70px,13vw,220px)/1 var(--d);text-transform:uppercase;padding-right:.35em;white-space:nowrap}
 .big-t .o{display:inline;-webkit-text-stroke:2px var(--red)}
 .ftr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-block:36px 40px;border-top:1px solid var(--line)}
-.ftr-in img{height:72px;width:auto}
+.ftr-in img{height:110px;width:auto}
 .ftr-in nav{display:flex;flex-wrap:wrap;gap:6px 22px;font:500 11px var(--d);text-transform:uppercase;letter-spacing:.06em}
 .ftr-in nav a:hover{color:var(--red)}
 .ftr-in p{margin:0;font-size:13px;color:var(--mute);width:100%}
@@ -291,3 +292,60 @@ p{margin:0 0 16px}
 }
 html{overflow-x:clip}
 .prop-l .h-l{font-size:clamp(36px,4.6vw,76px)}
+
+/* fuente de marca: Montserrat mientras no esté Isidora Sans */
+body{font-weight:500}
+.nav a,.btn,.lnk,.hero-f,.art figcaption,.fld span,.wiz-top,.hint,.ftr-in nav,.stat span{letter-spacing:.08em;font-weight:700}
+.h-xl{letter-spacing:-.02em}
+.art figcaption{display:none}
+
+/* agenda */
+.agenda{background:var(--plum);overflow:hidden}
+.ag-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:start}
+.ag-l p{color:#d6cfe2;font-size:17px;margin:28px 0}
+.hours{margin:0;display:grid;border-top:1px solid rgba(255,255,255,.18)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.hours dt{color:#d6cfe2}.hours dd{margin:0;font-weight:800}
+.book{background:var(--bg);border:1px solid var(--line);padding:clamp(22px,3vw,40px)}
+.book fieldset{border:0;margin:0 0 24px;padding:0}
+.book legend{font:800 12px var(--d);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;color:#fff}
+.chips,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.slot,.day{appearance:none;border:1px solid var(--line);background:transparent;color:#fff;font:600 14px var(--t);min-height:44px;padding:0 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover,.slot:hover,.day:hover{border-color:rgba(255,255,255,.45)}
+.chip[aria-pressed=true],.slot[aria-pressed=true],.day[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:78px;padding:0;scroll-snap-align:start}
+.day small{font:700 10px var(--d);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.day b{font:900 24px/1 var(--d);margin-top:4px}
+.slot.alt{border-style:dashed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two .fld{margin:0}
+.book-sum{border-left:2px solid var(--red);background:rgba(255,255,255,.04);padding:14px 16px;font-size:15px;margin-bottom:6px}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:900px){.ag-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* guías */
+.guias{background:var(--bg)}
+.g-tabs{display:flex;gap:8px;margin-bottom:24px}
+.g-tabs button{appearance:none;background:none;border:1px solid var(--line);color:#fff;font:700 12px var(--d);text-transform:uppercase;letter-spacing:.08em;min-height:46px;padding:0 20px;cursor:pointer}
+.g-tabs button[aria-pressed=true]{background:#fff;color:var(--bg);border-color:#fff}
+.g-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.g-card{position:relative;display:block;overflow:hidden;background:var(--s2)}
+.g-card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.g-card:hover img{transform:scale(1.05)}
+.g-card span{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(11,10,16,.92));font:800 13px var(--d);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:10px}
+.g-card span b{color:var(--red)}
+@media(max-width:900px){.g-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contacto */
+.contact{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.contact li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact span{font:700 11px var(--d);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding-top:3px}
+.contact a{font-weight:700;transition:color .25s;overflow-wrap:anywhere}
+.contact a:hover{color:var(--red)}
+.contact b{font-weight:600}
+@media(max-width:420px){.contact li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.badge.sm{top:-40px}
+.g-card i{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;transform:scale(0);transition:transform .35s}
+.g-card:hover i,.g-card:focus-visible i{transform:scale(1)}
