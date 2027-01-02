@@ -18,6 +18,26 @@ const GUIAS = {
 };
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
+// Precios por servicio (en dólares). El anticipo para separar la fecha es ANTICIPO del total.
+// pago: link de cobro de Payphone para ese paquete (monto = anticipo). Si está vacío, no sale el botón de pago.
+const ANTICIPO = 0.5;
+// sesion: true pide día y hora; false (mezcla, máster, beats) solo pide tus datos.
+// Sin paquetes = precio a cotizar por WhatsApp.
+const SERVICIOS_AGENDA = [
+  {t: 'Grabación de voz', sesion: true, paq: [
+    {id: '1h', txt: '1 hora', horas: 1, precio: 25, pago: ''},
+    {id: '3h', txt: '3 horas', horas: 3, precio: 60, pago: ''}]},
+  {t: 'Mezcla y máster', sesion: false, paq: [
+    {id: 'mez', txt: 'Solo mezcla', precio: 100, pago: ''},
+    {id: 'mas', txt: 'Solo máster', precio: 100, pago: ''},
+    {id: 'mm', txt: 'Mezcla + máster', precio: 150, pago: ''}]},
+  {t: 'Beat inédito', sesion: false, paq: [
+    {id: 'beat', txt: '100% digital', precio: 150, pago: ''}]},
+  {t: 'Instrumentos en vivo', sesion: false},
+  {t: 'Sesión completa', sesion: true},
+  {t: 'Contenido o video', sesion: true}
+];
+const CIERRE = 18; // hora de cierre (18:00)
 
 const SERVICIOS = [
   {id: 'grabacion', img: 'img/n/voz2.jpg', t: 'Grabación', d: 'Cabina tratada y un productor que te dirige para sacar tu mejor toma.', tags: 'Dirección vocal · Afinación · Edición'},
@@ -70,8 +90,8 @@ const sendWA = text => {
 };
 
 // ===== Agenda =====
-const B = {serv: '', day: null, hora: ''};
-const bServ = ['Grabación', 'Producción / beat', 'Mezcla y master', 'Sesión completa', 'Contenido o video'];
+const B = {serv: '', day: null, hora: '', paq: null};
+const bServ = SERVICIOS_AGENDA.map(x => x.t);
 $('#b-serv').innerHTML = bServ.map(x => `<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join('');
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const days = [];
@@ -84,16 +104,58 @@ $('#b-days').innerHTML = days.map((x, i) => `<button type="button" class="day" a
 $('#b-slots').innerHTML = HORAS.map(h => `<button type="button" class="slot" aria-pressed="false" data-v="${h}">${h}</button>`).join('') + `<button type="button" class="slot alt" aria-pressed="false" data-v="Otro horario (cita previa)">Otro horario</button>`;
 const pick = (box, el) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
 const dayTxt = () => B.day === 'x' ? 'Otro día (cita previa)' : B.day != null ? `${DIAS[days[B.day].getDay()]} ${days[B.day].getDate()} de ${MESES[days[B.day].getMonth()]}` : '';
-const bMsg = () => `Hola Good Vibes, quiero agendar una sesión.\n\nServicio: ${B.serv}\nDía: ${dayTxt()}\nHora: ${B.hora}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
-const bUpd = () => { $('#bSum').textContent = B.serv && B.day != null && B.hora ? `${B.serv} · ${dayTxt()} · ${B.hora}` : 'Elige servicio, día y hora.'; $('#bErr').textContent = ''; };
-$('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); bUpd(); } });
+const usd = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const sv = () => SERVICIOS_AGENDA.find(x => x.t === B.serv) || null;
+const paqs = () => (sv() && sv().paq) || null;
+const esSesion = () => !sv() || sv().sesion;
+const paq = () => (paqs() || []).find(x => x.id === B.paq) || null;
+const hNum = h => { const [a, b] = h.split(':'); return +a + (+b || 0) / 60; };
+const slotsFit = () => {
+  const p = paq();
+  $('#b-slots').querySelectorAll('.slot:not(.alt)').forEach(b => {
+    const off = !!p && !!p.horas && hNum(b.dataset.v) + p.horas > CIERRE;
+    b.disabled = off;
+    if (off && B.hora === b.dataset.v) { B.hora = ''; b.setAttribute('aria-pressed', 'false'); }
+  });
+};
+const renderPaq = () => {
+  const ps = paqs(), ses = esSesion();
+  $('#b-dayF').hidden = !ses; $('#b-slotF').hidden = !ses;
+  $('#b-datF legend').textContent = ses ? '4. Tus datos' : '2. Tus datos';
+  $('#b-paqF legend').textContent = ps && ps.length > 1 ? (ses ? '¿Cuántas horas?' : '¿Qué necesitas?') : 'Precio';
+  if (ps && ps.length === 1) B.paq = ps[0].id;
+  $('#b-paqF').hidden = !ps;
+  if (!ps) { B.paq = null; $('#b-paq').innerHTML = ''; slotsFit(); return; }
+  if (!ps.some(x => x.id === B.paq)) B.paq = null;
+  $('#b-paq').innerHTML = ps.map(x => `<button type="button" class="chip paq" aria-pressed="${x.id === B.paq}" data-v="${x.id}"><b>${esc(x.txt)}</b> <span>${usd(x.precio)}</span></button>`).join('');
+  slotsFit();
+};
+const precioTxt = () => { const p = paq(); return p ? `${p.txt} · Total ${usd(p.precio)} · Anticipo ${usd(p.precio * ANTICIPO)}` : ''; };
+const bMsg = () => `Hola Good Vibes, quiero agendar una sesión.\n\nServicio: ${B.serv}${paq() ? `\nPaquete: ${precioTxt()}` : ''}${esSesion() ? `\nDía: ${dayTxt()}\nHora: ${B.hora}` : ''}\nArtista: ${$('#b-nombre').value.trim()}${$('#b-tel').value.trim() ? `\nMi WhatsApp: ${$('#b-tel').value.trim()}` : ''}`;
+const bUpd = () => {
+  const p = paq();
+  $('#bSum').textContent = !esSesion() ? `${B.serv}${p ? ' · ' + p.txt : ''}` : B.serv && B.day != null && B.hora ? `${B.serv} · ${dayTxt()} · ${B.hora}` : 'Elige servicio, día y hora.';
+  $('#bPrice').hidden = !p;
+  if (p) {
+    $('#bTot').textContent = usd(p.precio);
+    $('#bAnt').textContent = usd(p.precio * ANTICIPO);
+    $('#bRest').textContent = usd(p.precio - p.precio * ANTICIPO);
+    $('#bRestL').textContent = esSesion() ? 'Pagas en el estudio' : 'Pagas al entregar';
+  } else if (B.serv && !paqs()) { $('#bSum').textContent += ' · Precio a medida: te cotizamos por WhatsApp'; }
+  const pay = p && p.pago;
+  $('#bPay').hidden = !pay; if (pay) $('#bPay').href = p.pago;
+  $('#bCal').hidden = !BOOKING_URL || !esSesion();
+  $('#bErr').textContent = '';
+};
+$('#b-serv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.serv = b.dataset.v; pick($('#b-serv'), b); renderPaq(); bUpd(); } });
+$('#b-paq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.paq = b.dataset.v; pick($('#b-paq'), b); slotsFit(); bUpd(); } });
 $('#b-days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.day = b.dataset.i === 'x' ? 'x' : +b.dataset.i; pick($('#b-days'), b); bUpd(); } });
-$('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
-if (BOOKING_URL) { $('#bCal').href = BOOKING_URL; $('#bCal').hidden = false; }
+$('#b-slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { B.hora = b.dataset.v; pick($('#b-slots'), b); bUpd(); } });
+if (BOOKING_URL) $('#bCal').href = BOOKING_URL;
 if (WA_NUM) $('#bNote').textContent = 'Se abre WhatsApp con tu solicitud ya escrita. Te confirmamos la hora por ahí.';
 $('#book').addEventListener('submit', e => {
   e.preventDefault();
-  const p = !B.serv ? 'Elige un servicio.' : B.day == null ? 'Elige un día.' : !B.hora ? 'Elige una hora.' : !$('#b-nombre').value.trim() ? 'Escribe tu nombre artístico.' : '';
+  const p = !B.serv ? 'Elige un servicio.' : paqs() && !paq() ? 'Elige una opción.' : esSesion() && B.day == null ? 'Elige un día.' : esSesion() && !B.hora ? 'Elige una hora.' : !$('#b-nombre').value.trim() ? 'Escribe tu nombre artístico.' : '';
   if (p) { $('#bErr').textContent = p; return; }
   sendWA(bMsg());
   $('#bSum').textContent = '¡Listo! Si WhatsApp no se abrió, escríbenos al 099 404 7135.';

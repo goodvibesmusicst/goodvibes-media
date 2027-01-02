@@ -178,21 +178,28 @@
     </div>
     <form class="book rv" id="book" novalidate>
       <fieldset><legend>1. Servicio</legend><div class="chips" id="b-serv"></div></fieldset>
-      <fieldset><legend>2. Día</legend><div class="days" id="b-days"></div></fieldset>
-      <fieldset><legend>3. Hora</legend><div class="slots" id="b-slots"></div></fieldset>
-      <fieldset><legend>4. Tus datos</legend>
+      <fieldset id="b-paqF" hidden><legend>¿Cuántas horas?</legend><div class="chips" id="b-paq"></div></fieldset>
+      <fieldset id="b-dayF"><legend>2. Día</legend><div class="days" id="b-days"></div></fieldset>
+      <fieldset id="b-slotF"><legend>3. Hora</legend><div class="slots" id="b-slots"></div></fieldset>
+      <fieldset id="b-datF"><legend>4. Tus datos</legend>
         <div class="two">
           <label class="fld"><span>Nombre artístico</span><input id="b-nombre" autocomplete="name"></label>
           <label class="fld"><span>Tu WhatsApp</span><input id="b-tel" type="tel" autocomplete="tel" inputmode="tel"></label>
         </div>
       </fieldset>
       <div class="book-sum" id="bSum" aria-live="polite">Elige servicio, día y hora.</div>
+      <div class="book-price" id="bPrice" hidden>
+        <div><span>Total</span><b id="bTot"></b></div>
+        <div class="ant"><span>Anticipo 50%</span><b id="bAnt"></b></div>
+        <div><span id="bRestL">Saldo</span><b id="bRest"></b></div>
+      </div>
       <p class="err" id="bErr" role="alert"></p>
       <div class="ctas">
         <button type="submit" class="btn" id="bGo">Solicitar por WhatsApp <b>→</b></button>
+        <a class="btn" id="bPay" href="#" target="_blank" rel="noopener" hidden>Pagar anticipo <b>→</b></a>
         <a class="btn ghost" id="bCal" href="#" target="_blank" rel="noopener" hidden>Reservar en Google Calendar</a>
       </div>
-      <p class="fine" id="bNote">Al tocar el botón copiamos tu solicitud y se abre WhatsApp: solo pégala y envíala.</p>
+      <p class="fine" id="bNote">Al tocar el botón copiamos tu solicitud y se abre WhatsApp: solo pégala y envíala. Tu fecha queda separada cuando confirmamos el anticipo.</p>
     </form>
   </div>
 </section>
