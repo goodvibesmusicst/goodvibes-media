@@ -178,7 +178,7 @@ function firma_() {
     '<a href="tel:+593994047135" ' + enlace + '>099 404 7135</a><br>' +
     '<a href="https://goodvibesmusicst.com" ' + enlace + '>goodvibesmusicst.com</a><br>' +
     '<a href="https://www.instagram.com/goodvibesmusicst/" ' + enlace + '>@goodvibesmusicst</a><br>' +
-    'Agenda tu sesión con cita previa</div></td></tr></table>';
+    'Agenda tu sesión<br>con cita previa</div></td></tr></table>';
 }
 
 /** Pagina para darse de baja. Pide un clic, porque algunos correos abren los enlaces solos. */
