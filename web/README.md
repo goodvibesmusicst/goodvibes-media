@@ -12,3 +12,7 @@ Ver en local: `python3 -m http.server` dentro de esta carpeta.
 
 ## Publicar en Cloudflare Pages
 Crear proyecto en Cloudflare Pages conectado a este repositorio, rama `main`, sin comando de build y con directorio de salida `web`. Luego agregar el dominio propio en Custom domains.
+
+## Dominio
+
+goodvibesmusicst.com (comprado en Porkbun). En Cloudflare: Pages → proyecto → Custom domains → agregar `goodvibesmusicst.com` y `www.goodvibesmusicst.com`. Cloudflare indica dos nameservers; en Porkbun → Domain Management → Authoritative Nameservers se reemplazan por esos dos.
