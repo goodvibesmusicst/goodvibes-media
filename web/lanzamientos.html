@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Últimos lanzamientos · Good Vibes Music</title>
+<meta name="description" content="Últimos lanzamientos producidos Desde La Nave por Good Vibes Music. Escúchalos en Spotify.">
+<meta name="theme-color" content="#050407">
+<link rel="icon" href="img/iso-r.svg">
+<meta property="og:title" content="Últimos lanzamientos · Good Vibes Music">
+<meta property="og:description" content="Música que despegó Desde La Nave.">
+<meta property="og:image" content="https://goodvibesmusicst.com/img/n/consola-top.jpg">
+<meta property="og:url" content="https://goodvibesmusicst.com/lanzamientos.html">
+<link rel="canonical" href="https://goodvibesmusicst.com/lanzamientos.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body class="pg-lz">
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr lz-hdr">
+  <a class="brand" href="/" aria-label="Good Vibes Music, inicio"><img src="img/logo-h.svg" alt="Good Vibes Music"></a>
+  <a class="btn sm" href="/#agenda">Agenda tu sesión</a>
+</header>
+
+<main class="lz sec">
+  <div class="lz-bg" aria-hidden="true"><img src="img/n/consola-top.jpg" alt=""></div>
+  <div class="wrap">
+    <a class="lnk" href="/"><b>←</b> Volver al inicio</a>
+    <h1 class="h-l lz-t"><span class="o">Últimos</span> lanzamientos</h1>
+    <p class="lz-p">Música que despegó Desde La Nave. Dale play, guárdala en tu biblioteca y compártela.</p>
+    <div class="lz-grid" id="lzGrid"></div>
+    <div class="lz-cta">
+      <h2 class="h-l"><span class="o">¿El próximo</span> eres tú?</h2>
+      <a class="btn" href="/#agenda">Agenda tu sesión <b>→</b></a>
+    </div>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <img src="img/logo-v.svg" alt="Good Vibes Music">
+    <nav aria-label="Pie de página"><a href="/">Inicio</a><a href="/#servicios">Servicios</a><a href="/#agenda">Agenda</a><a href="https://www.instagram.com/goodvibesmusicst/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/593994047135" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <p>© <span id="yr"></span> Good Vibes Music · Ecuador. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+// Para agregar un lanzamiento: añade una línea ['tipo','id'] (tipo: track, album o artist).
+const LANZAMIENTOS = [
+  ['track','41lkDQbDcVZTaazOtlX7Pf'],
+  ['track','7aarX8zEmnixgfefGWZcSb'],
+  ['album','7LCYCYOKf9hEqxQtnzyeSa'],
+  ['artist','4SKKoyCGYcJWwO3tr2awYv'],
+];
+const g = document.getElementById('lzGrid');
+for (const [t, id] of LANZAMIENTOS) {
+  const d = document.createElement('div');
+  d.className = 'lz-item lz-' + t;
+  const f = document.createElement('iframe');
+  f.src = `https://open.spotify.com/embed/${t}/${id}?utm_source=generator&theme=0`;
+  f.loading = 'lazy';
+  f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  f.title = 'Escuchar en Spotify';
+  f.height = 352;
+  const a = document.createElement('a');
+  a.className = 'lnk';
+  a.href = `https://open.spotify.com/${t}/${id}`;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = 'Abrir en Spotify <b>→</b>';
+  d.append(f, a);
+  g.append(d);
+}
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
