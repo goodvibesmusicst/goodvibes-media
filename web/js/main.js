@@ -16,6 +16,8 @@ const GUIAS = {
   c: [['voz', 'Tu voz, grabada como se merece'], ['coro', 'El coro que se pega'], ['maqueta', 'Tu maqueta desde el celular'], ['adlibs', 'El mapa de tus voces'], ['lanzamiento', '30 días para tu lanzamiento'], ['errores', 'Que te rinda el estudio'], ['sonido', 'Encuentra tu sonido'], ['artista', 'Preséntate como artista']],
   p: [['mezcla', 'Voces claras en la mezcla'], ['plantilla', 'Plantilla GV para voces'], ['precio', 'Ponle precio a tu beat'], ['808', '808 y kick sin pelea'], ['stems', 'Stems que no regresan'], ['estudio', 'Tu home studio por etapas'], ['cabina', 'Dirige en la cabina'], ['reto', 'Termina tu beat en 7 días']]
 };
+// Reels de Instagram para la sección "Lo más visto": pega el código del link (instagram.com/reel/CODIGO/).
+const REELS = ['DAmts_dMK8r'];
 // Horas que se ofrecen de lunes a viernes
 const HORAS = ['9:30', '10:30', '11:30', '12:30', '14:00', '15:00', '16:00', '17:00'];
 // Precios por servicio (en dólares, lo que recibe el estudio).
@@ -103,6 +105,14 @@ const sendWA = text => {
   if (WA_NUM || !navigator.clipboard) return go();
   navigator.clipboard.writeText(text).then(go, go);
 };
+
+// ===== Reels de Instagram =====
+if (REELS.length) {
+  $('#reels').hidden = false;
+  $('#reelsRow').innerHTML = REELS.map(c => `<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${esc(c)}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">Ver este video en Instagram</a></blockquote></div>`).join('');
+  const loadIG = () => { if (window.instgrm) return window.instgrm.Embeds.process(); const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); loadIG(); } }, {rootMargin: '600px'}); io.observe($('#reels')); } else loadIG();
+}
 
 // ===== Agenda =====
 const B = {serv: '', day: null, hora: '', paq: null, modo: '1'};
